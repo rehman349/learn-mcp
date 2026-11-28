@@ -53,10 +53,10 @@ Before starting Stage 2, verify all gate criteria:
 | Step | Worker Name | Neon Branch | Deliverables | Required Tests | Defence Video | Tag | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 00 | N/A | N/A | `ARCHITECTURE.md`, `PLAN.md`, `step-00-readiness-check/NOTES.md`, remotes configured | Tool versions (Node >= 24, npm, git, wrangler), 7 readiness checks | None | `step-00-done` | Done |
-| 01 | `learn-mcp-step-01` | N/A | Stateless `createMcpHandler` at `/mcp`, `greet` and `get_time` tools, `NOTES.md`, screenshots | `typecheck`, MCP Inspector, Claude + ChatGPT | None | `step-01-done` | Pending |
-| 02 | `learn-mcp-step-02` | N/A | Workers KV notes tools (`list_notes`, `get_note`, `create_note`, `delete_note`), Zod schemas, annotations, `NOTES.md` | `typecheck`, tool selection comparison, Claude + ChatGPT | None | `step-02-done` | Pending |
-| 03 | `learn-mcp-step-03` | N/A | `note://{id}` resources, `summarize_notes` prompt, existing notes tools, `NOTES.md` | `typecheck`, MCP Inspector resource/prompt check, Claude + ChatGPT | None | `step-03-done` | Pending |
-| 04 | `learn-mcp-step-04` | N/A | Better Auth + D1 + `organization` plugin, `org:<orgId>:user:<userId>:note:<noteId>` KV keys, admin-only `list_company_members` | Auth flow, role check, user/org key isolation, Claude + ChatGPT | **Defence #1** (<= 5 min) | `step-04-done` | Pending |
+| 01 | `learn-mcp-step-01` | N/A | Stateless `createMcpHandler` at `/mcp`, `greet` and `get_time` tools, `NOTES.md`, screenshots | `typecheck`, MCP Inspector, Claude + ChatGPT | None | `step-01-done` | Done |
+| 02 | `learn-mcp-step-02` | N/A | Workers KV notes tools (`list_notes`, `get_note`, `create_note`, `delete_note`), Zod schemas, annotations, `NOTES.md` | `typecheck`, tool selection comparison, Claude + ChatGPT | None | `step-02-done` | Done |
+| 03 | `learn-mcp-step-03` | N/A | `note://{id}` resources, `summarize_notes` prompt, existing notes tools, `NOTES.md` | `typecheck`, MCP Inspector resource/prompt check, Claude + ChatGPT | None | `step-03-done` | Done |
+| 04 | `learn-mcp-step-04` | N/A | Better Auth + D1 + `organization` plugin, `org:<orgId>:user:<userId>:note:<noteId>` KV keys, admin-only `list_company_members` | Auth flow, role check, user/org key isolation, Claude + ChatGPT | **Defence #1** (<= 5 min) | `step-04-done` | Built and deployed, awaiting `claude.png` + Defence Video #1 |
 | 05 | `learn-mcp-step-05` | P1: `step-05` | Neon migrations (staging + 3NF tables with `org_id`), `describe_schema`, `answer_business_question`, `compare_designs`, ER diagram in `NOTES.md` | Clean migration on fresh branch, parameterized query scoping, Claude + ChatGPT | None | `step-05-done` | Pending |
 | 06 | `learn-mcp-step-06` | P1: `step-06` | Hyperdrive (caching OFF), dual DB roles, Forced RLS, `list_orders`, `get_sales_summary`, transactional `create_order` | RLS data matrix catching planted bugs, pagination/tx tests, Claude + ChatGPT | None | `step-06-done` | Pending |
 | 07 | `learn-mcp-step-07` | P1: `step-07` (+ dedicated enterprise DB) | `TENANCY.md`, tenant context module, tenant router, helpers, company admin tools, optional OIDC SSO | `tests/tenancy/` cross-tenant suite (shared + dedicated, guessed IDs, removed user) | None | `step-07-done` | Pending |
@@ -79,24 +79,27 @@ Before starting Stage 2, verify all gate criteria:
 
 ## 3. Standard Autonomous Per-Step Build and Self-Verification Loop
 
-Execute this exact loop for every step from Step 01 to Step 21:
+Execute this exact loop for every step from Step 01 to Step 21, following [the Panaversity AI Method](docs/panaversity-ai-method.md):
 
 1. **Sync Fork:** Fetch upstream (`git fetch upstream`) and merge any bootcamp updates (`git merge upstream/main`) cleanly before starting. Verify zero modifications to bootcamp-owned files.
 2. **Copy Skeleton and Provision Branch:** Copy only source and config files from `step-(NN-1)` into `step-NN-<name>/`, skipping `README.md`, `NOTES.md`, `node_modules/`, `.wrangler/`, `dist/`, and `.dev.vars`. Rename the Worker to `learn-mcp-step-NN` in Wrangler config. From Step 05 onward, create Neon branch `step-NN` from the previous branch and point local `.dev.vars`, Worker secrets, and Hyperdrive config to it.
-3. **Plan:** Read `step-NN-<name>/README.md`, `AGENTS.md`, and relevant `.claude/skills/` references (`build-mcp-server`, `build-mcp-app`). Define exact files, migrations, schemas, widgets, tenant checks, and tests before writing code.
+3. **Plan and Define "Done When":** Read `step-NN-<name>/README.md`, `AGENTS.md`, and relevant `.claude/skills/` references (`build-mcp-server`, `build-mcp-app`). Write a concise 1-line `"Done when"` statement in `step-NN-<name>/NOTES.md` and define exact files, migrations, schemas, widgets, tenant checks, and tests before writing code.
 4. **Build:** Implement tools, resources, prompts, widgets (`npm run build:widgets` from Step 09+), migrations, and automated tests. Provide `.dev.vars.example` with placeholder values only.
 5. **Local Self-Verification:**
    - Run `npm run typecheck` (`wrangler types && tsc`) with zero errors.
    - Run `npm test` (unit, Workers runtime, RLS matrix, cross-tenant suite from Step 07+, retrieval eval from Step 08+, security tests from Step 16+).
    - Start `npm run dev` and verify `/mcp` using MCP Inspector (tools, schemas, annotations, errors, widgets, extensions).
-6. **Deploy and Secret Setup:** Configure production secrets via `wrangler secret put` (never commit values) and deploy via `npm run deploy`.
-7. **Live Client Verification and Artifacts:**
+6. **Dr. Gilsdorf Self-Grading and Second-AI Review:**
+   - Run the Dr. Gilsdorf self-grading pass scoring **Correctness**, **Security & Tenant Isolation**, and **Clarity** out of 10 with concrete file and test evidence, iterating in small rounds toward 9.5/10 (pass-or-fail tests always outrank grades).
+   - On milestone steps (**04, 08, 10, 15, 18, 21**), run an independent second-AI review (via Codex review-only on the local folder or a secret-free review zip in ChatGPT without showing prior grades), address valid findings, and re-run `npm run typecheck` and `npm test`.
+7. **Deploy and Secret Setup:** Configure production secrets via `wrangler secret put` (never commit values) and deploy via `npm run deploy`.
+8. **Live Client Verification and Artifacts:**
    - Smoke-test the deployed `https://learn-mcp-step-NN.<subdomain>.workers.dev/mcp` endpoint.
    - Connect and verify in Claude and ChatGPT (or record verified extension support status + working fallback in `NOTES.md`).
    - Save cropped, PII-free `claude.png` and `chatgpt.png` inside `step-NN-<name>/`.
-   - Write `step-NN-<name>/NOTES.md` starting with the live `/mcp` URL (plus architecture notes, decisions, eval results, and defence video link on milestone steps).
-8. **Secret and Guardrail Scan:** Run `git status` and `git diff --cached`. Confirm zero bootcamp-owned files changed and zero `.dev.vars`, API keys, tokens, passwords, or connection strings appear in staged files.
-9. **Commit, Tag, Push, and Track:**
+   - Write `step-NN-<name>/NOTES.md` starting with the live `/mcp` URL, followed by the `"Done when"` statement, architecture notes, decisions, Dr. Gilsdorf review summary, eval results, defence video link on milestone steps, and a brief `"What this step taught me"` reflection.
+9. **Secret and Guardrail Scan:** Run `git status` and `git diff --cached`. Confirm zero bootcamp-owned files changed and zero `.dev.vars`, API keys, tokens, passwords, or connection strings appear in staged files.
+10. **Commit, Tag, Push, and Track:**
    - Commit with a descriptive message (`step-NN: <concise summary>`).
    - Tag `step-NN-done` (never move or delete a pushed tag; use `step-NN-done-v2` if a post-tag fix is ever needed).
    - Push via `git push origin main --tags`.

@@ -13,6 +13,8 @@ Every step builds and deploys a self-contained remote MCP server on Cloudflare W
 
 **Guiding Principle:** Build business capabilities, expose them over standard MCP, let AI clients (Claude and ChatGPT) provide the intelligence, and keep business records in a reliable, tenant-isolated system of record.
 
+**Workflow Standard:** All steps follow the [Panaversity AI Method](docs/panaversity-ai-method.md) (human-directed, AI-executed, evidence-verified, human-approved, and iteratively improved via Dr. Gilsdorf grading rounds toward 9.5/10, with pass-or-fail tests always outranking grades).
+
 ---
 
 ## 2. Architecture Diagram
@@ -87,7 +89,7 @@ flowchart TD
 - **Deliberate Omissions:** No ORM (raw parameterized SQL and numbered migrations keep SQL and RLS explicit) and no web framework such as Hono (`createMcpHandler` and Better Auth handle routing directly).
 
 ### 3.2 Stateless MCP Server (Cloudflare Workers)
-- **Transport and Spec:** Streamable HTTP at `/mcp`, targeting MCP specification **2026-07-28**.
+- **Transport and Spec:** Streamable HTTP at `/mcp`, targeting MCP specification **2026-07-28**. (Informational context only: the next MCP specification release is planned for March 2027; when it ships, steps will be reviewed against its changelog without altering current 2026-07-28 production behavior.)
 - **Handler:** Cloudflare's stateless `createMcpHandler` (`agents/mcp/server`) with MCP SDK v2, instantiated once at module level. Never use the deprecated `McpAgent` class.
 - **Zero In-Memory State:** Workers may run fresh isolates per request; no session or business state is stored in memory between calls.
 - **Spec Hygiene:** Do not use removed or deprecated features (protocol sessions, `initialize` handshake, Sampling, Roots, Logging feature, HTTP+SSE transport). Prefer Client ID Metadata Documents (CIMD) over Dynamic Client Registration.
@@ -98,6 +100,7 @@ flowchart TD
 - **Plugins:** `mcp` plugin (2026-07-28 OAuth authorization profile), `organization` plugin for companies (tenants) and roles (`member`, `admin`), and open-source `@better-auth/sso` for optional per-company OIDC/SAML single sign-on.
 - **Per-Request Resolution:** Step 07's tenant module resolves `{ orgId, userId, role, tier }` once per request from the verified OAuth token (audience-checked). There is no switch-company tool, and no tool, resource, or prompt accepts `orgId` or `userId` as input.
 - **Runtime Authority Re-Checks:** Membership and role are re-checked against D1 on every request and immediately before every consequential background action (Queue batch write, Workflow publish, Task continuation, billing change). If a user is removed or demoted mid-run, execution halts cleanly without performing the write.
+- **Informational Context (Draft Auth Extensions):** MCP maintainers are drafting authorization extensions for client-bound tokens and cloud agent identity. These drafts are tracked as informational context only alongside the March 2027 next-spec horizon and do not change the 2026-07-28 Better Auth implementation.
 
 ### 3.4 System of Record: Neon Postgres, Hyperdrive, Dual Roles, and Forced RLS
 - **Schema Design (Step 05+):** Normalized to 3NF (`customers`, `categories`, `products`, `orders`, `order_items`, plus `policy_documents`, `policy_passages`, `imports`, and billing tables). Every business row carries `org_id`, and `org_id` participates in every key and index. Each step from Step 05 uses its own Neon branch (`step-NN`) so migrations never break earlier deployed steps.
