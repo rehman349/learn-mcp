@@ -64,5 +64,5 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 
 ## Client Testing Status
 
-- **Claude (claude.ai / Claude Desktop):** Pending screenshot capture (`step-01-hello-world/claude.png`) after connecting `https://learn-mcp-step-01.ikhansahab23.workers.dev/mcp` as a custom connector.
-- **ChatGPT (custom MCP server):** Pending client test (`step-01-hello-world/chatgpt.png`); if custom MCP servers are unavailable on the current ChatGPT plan, document that status alongside `claude.png` before tagging `step-01-done`.
+- **Claude (claude.ai / Claude Desktop):** Verified and screenshot committed (`step-01-hello-world/claude.png`) showing `greet` and `get_time` called on `https://learn-mcp-step-01.ikhansahab23.workers.dev/mcp`.
+- **ChatGPT (custom MCP server):** Pending manual screenshot capture (`step-01-hello-world/chatgpt.png`).

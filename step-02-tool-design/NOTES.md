@@ -63,5 +63,5 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 
 ## Client Testing Status
 
-- **Claude (claude.ai / Claude Desktop):** Pending verification and screenshot capture (`step-02-tool-design/claude.png`) showing tool selection across the notes tools before tagging `step-02-done`.
-- **ChatGPT (custom MCP server):** Pending verification (`step-02-tool-design/chatgpt.png`); if custom MCP servers are unavailable on the current ChatGPT plan, document that status before tagging `step-02-done`.
+- **Claude (claude.ai / Claude Desktop):** Verified and screenshots committed (`step-02-tool-design/claude.png` and `step-02-tool-design/claude-2.png`) showing tool selection across `create_note`, `list_notes`, `get_note`, and `delete_note`.
+- **ChatGPT (custom MCP server):** Pending manual screenshot capture (`step-02-tool-design/chatgpt.png`).

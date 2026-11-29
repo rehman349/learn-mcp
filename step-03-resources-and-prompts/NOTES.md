@@ -91,6 +91,6 @@ npx @modelcontextprotocol/inspector --cli https://learn-mcp-step-03.ikhansahab23
 
 ## Client Testing Status
 
-- **Claude (claude.ai / Claude Desktop):** Ready for manual verification and screenshot capture (`step-03-resources-and-prompts/claude.png`) showing a `note://{id}` resource attached and `summarize_notes` executed before tagging `step-03-done`.
-- **ChatGPT (custom MCP server):** Pending manual verification (`step-03-resources-and-prompts/chatgpt.png`). Note that ChatGPT custom MCP connectors focus on tools and may not expose MCP resource pickers or prompt menus in the UI; verify with the MCP Inspector if ChatGPT does not surface resources or prompts directly.
+- **Claude (claude.ai / Claude Desktop):** Verified and screenshots committed (`step-03-resources-and-prompts/claude.png`, `claude-2.png`, and `claude-3.png`) showing a `note://{id}` resource attached and `summarize_notes` executed.
+- **ChatGPT (custom MCP server):** Pending manual screenshot capture (`step-03-resources-and-prompts/chatgpt.png`). ChatGPT custom MCP connectors focus on tools and currently do not expose MCP resource pickers or prompt menus in the UI; verify with the MCP Inspector when ChatGPT does not surface resources or prompts directly.
 - **MCP Inspector:** Verified via live JSON-RPC calls against `https://learn-mcp-step-03.ikhansahab23.workers.dev/mcp` and documented CLI commands above.
