@@ -1,0 +1,13 @@
+{
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-28",
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-05-auth",
+      "database_id": "1fe8a00a-03b8-41fe-ae45-abd01d6a725a",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
