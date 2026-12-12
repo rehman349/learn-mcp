@@ -46,7 +46,7 @@ https://learn-mcp-step-15.ikhansahab23.workers.dev/mcp
 
 ## Project Defence Video
 
-- Defence video: TBD (paste 5-minute walkthrough link here before tagging `step-15-done`).
+- Defence video: https://drive.google.com/file/d/1Hf0xnw6tGchC_T4EuwcI6ry9dfnmLdLL/view?usp=sharing
 
 ## Reflection
 
