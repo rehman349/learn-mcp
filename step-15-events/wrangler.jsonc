@@ -1,0 +1,75 @@
+{
+  "name": "learn-mcp-step-15",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-13-auth",
+      "database_id": "2eed6718-f19b-4821-a857-ac9c995caf46",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "TENANT_SETTINGS",
+      "id": "7551c6306d8145c68d97956b17f52be3"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "UserState"
+      ]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ORDER_IMPORTS_QUEUE",
+        "queue": "order-imports-step-15"
+      },
+      {
+        "binding": "DOMAIN_EVENTS_QUEUE",
+        "queue": "domain-events-step-15"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "order-imports-step-15",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "order-imports-step-15-dlq",
+        "retry_delay": 10
+      },
+      {
+        "queue": "domain-events-step-15",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "domain-events-step-15-dlq",
+        "retry_delay": 10
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "generate-sales-report-step-15",
+      "binding": "SALES_REPORT_WORKFLOW",
+      "class_name": "GenerateSalesReportWorkflow"
+    }
+  ]
+}
