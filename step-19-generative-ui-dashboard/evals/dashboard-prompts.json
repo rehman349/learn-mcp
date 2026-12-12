@@ -1,0 +1,146 @@
+[
+  {
+    "id": "D01",
+    "intent": "quarterly_review",
+    "prompt": "How did we do last quarter? Give me our headline KPIs and monthly revenue trend.",
+    "expectedTools": ["get_sales_kpis", "get_sales_summary"],
+    "expectedWidgets": ["ui://stockroom/kpi-card.html", "ui://stockroom/sales-chart.html"]
+  },
+  {
+    "id": "D02",
+    "intent": "monthly_review",
+    "prompt": "Run our monthly sales review with headline metrics and completed monthly chart.",
+    "expectedTools": ["get_sales_kpis", "get_sales_summary"],
+    "expectedWidgets": ["ui://stockroom/kpi-card.html", "ui://stockroom/sales-chart.html"]
+  },
+  {
+    "id": "D03",
+    "intent": "kpi_snapshot",
+    "prompt": "Show our current revenue, average order value, active draft count, and open imports.",
+    "expectedTools": ["get_sales_kpis"],
+    "expectedWidgets": ["ui://stockroom/kpi-card.html"]
+  },
+  {
+    "id": "D04",
+    "intent": "sales_forecast",
+    "prompt": "Show me next quarter's sales forecast based on our completed orders.",
+    "expectedTools": ["get_sales_forecast"],
+    "expectedWidgets": ["ui://stockroom/sales-chart.html"]
+  },
+  {
+    "id": "D05",
+    "intent": "sales_forecast",
+    "prompt": "Project our company's monthly revenue for the next 6 months.",
+    "expectedTools": ["get_sales_forecast"],
+    "expectedWidgets": ["ui://stockroom/sales-chart.html"]
+  },
+  {
+    "id": "D06",
+    "intent": "pending_orders",
+    "prompt": "Show all pending orders that need follow-up right now.",
+    "expectedTools": ["list_orders"],
+    "expectedWidgets": ["ui://stockroom/data-table.html"]
+  },
+  {
+    "id": "D07",
+    "intent": "filtered_orders",
+    "prompt": "List our completed orders from Q1 in a sortable table.",
+    "expectedTools": ["list_orders"],
+    "expectedWidgets": ["ui://stockroom/data-table.html"]
+  },
+  {
+    "id": "D08",
+    "intent": "top_customers",
+    "prompt": "Who are our top customers by completed spend?",
+    "expectedTools": ["list_customers"],
+    "expectedWidgets": ["ui://stockroom/data-table.html"]
+  },
+  {
+    "id": "D09",
+    "intent": "customer_search",
+    "prompt": "Find all customers in Lahore and show their order counts.",
+    "expectedTools": ["list_customers"],
+    "expectedWidgets": ["ui://stockroom/data-table.html"]
+  },
+  {
+    "id": "D10",
+    "intent": "top_products",
+    "prompt": "What are our best-selling products by revenue and units sold?",
+    "expectedTools": ["get_top_products"],
+    "expectedWidgets": ["ui://stockroom/data-table.html"]
+  },
+  {
+    "id": "D11",
+    "intent": "product_performance",
+    "prompt": "Show the top 5 SKUs from the last 6 months plus the monthly revenue chart.",
+    "expectedTools": ["get_top_products", "get_sales_summary"],
+    "expectedWidgets": ["ui://stockroom/data-table.html", "ui://stockroom/sales-chart.html"]
+  },
+  {
+    "id": "D12",
+    "intent": "build_order_draft",
+    "prompt": "Show my current draft order so I can review it before submitting.",
+    "expectedTools": ["get_draft"],
+    "expectedWidgets": ["ui://stockroom/order-form.html"]
+  },
+  {
+    "id": "D13",
+    "intent": "build_order_draft",
+    "prompt": "Open the interactive order builder with our customers and catalog.",
+    "expectedTools": ["open_order_form"],
+    "expectedWidgets": ["ui://stockroom/order-form.html"]
+  },
+  {
+    "id": "D14",
+    "intent": "build_order_draft",
+    "prompt": "Add 4 units of our flagship product to my draft order.",
+    "expectedTools": ["add_to_draft"],
+    "expectedWidgets": ["ui://stockroom/order-form.html"]
+  },
+  {
+    "id": "D15",
+    "intent": "bulk_import_status",
+    "prompt": "Check the status and failed rows for bulk order import IMP-2026-001.",
+    "expectedTools": ["get_import_status"],
+    "expectedWidgets": ["ui://stockroom/report-view.html"]
+  },
+  {
+    "id": "D16",
+    "intent": "durable_sales_report",
+    "prompt": "Generate our full-year 2025 durable sales report and show its progress.",
+    "expectedTools": ["generate_sales_report"],
+    "expectedWidgets": ["ui://stockroom/report-view.html"]
+  },
+  {
+    "id": "D17",
+    "intent": "durable_sales_report",
+    "prompt": "Check whether sales report run RPT-2026-01 is awaiting admin approval.",
+    "expectedTools": ["get_report_status"],
+    "expectedWidgets": ["ui://stockroom/report-view.html"]
+  },
+  {
+    "id": "D18",
+    "intent": "recent_events",
+    "prompt": "Show recent company order and sales threshold events.",
+    "expectedTools": ["list_recent_events"],
+    "expectedWidgets": ["ui://stockroom/report-view.html"]
+  },
+  {
+    "id": "D19",
+    "intent": "policy_lookup",
+    "prompt": "What is the maximum discount a sales rep can grant without manager approval? Cite the exact policy line.",
+    "expectedTools": ["search_sales_policy"],
+    "expectedWidgets": []
+  },
+  {
+    "id": "D20",
+    "intent": "multi_source_executive_brief",
+    "prompt": "Give me an executive brief: headline KPIs, next quarter sales forecast, and pending orders.",
+    "expectedTools": ["get_sales_kpis", "get_sales_forecast", "list_orders"],
+    "expectedWidgets": [
+      "ui://stockroom/kpi-card.html",
+      "ui://stockroom/sales-chart.html",
+      "ui://stockroom/data-table.html"
+    ]
+  }
+]

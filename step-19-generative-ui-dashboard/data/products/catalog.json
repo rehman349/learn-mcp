@@ -1,0 +1,137 @@
+{
+  "categories": [
+    {
+      "categoryId": "cat_cold_chain",
+      "name": "Cold Chain",
+      "taxRate": 5.0
+    }
+  ],
+  "sharedProducts": [
+    {
+      "productId": "prod_5b67c52bc066",
+      "sku": "SKU-RICE-25",
+      "name": "Basmati Rice 25kg",
+      "categoryName": "Grains",
+      "catalogPrice": 46.0,
+      "description": "Extra-long grain aged Basmati rice packed in moisture-resistant 25kg woven wholesale sacks for grocery distributors and commercial kitchens."
+    },
+    {
+      "productId": "prod_7508b22ff9a6",
+      "sku": "SKU-OIL-10",
+      "name": "Cooking Oil 10L",
+      "categoryName": "Oils & Dairy",
+      "catalogPrice": 31.0,
+      "description": "Refined vegetable cooking oil in 10-liter food-grade jerrycans suitable for bulk restaurant frying and retail resale."
+    },
+    {
+      "productId": "prod_9db82361f069",
+      "sku": "SKU-FLOUR-20",
+      "name": "Whole Wheat Flour 20kg",
+      "categoryName": "Grains",
+      "catalogPrice": 18.5,
+      "description": "Stone-milled whole wheat atta flour in 20kg breathable kraft bags for bakeries, supermarkets, and regional food depots."
+    },
+    {
+      "productId": "prod_85948fc6f5e5",
+      "sku": "SKU-TEA-01",
+      "name": "Black Tea Catering 5kg",
+      "categoryName": "Beverages",
+      "catalogPrice": 58.0,
+      "description": "Strong CTC black loose-leaf tea in foil-lined 5kg catering pouches formulated for hotels, canteens, and wholesale beverage buyers."
+    },
+    {
+      "productId": "prod_2d3f4d8a17d9",
+      "sku": "SKU-GHEE-05",
+      "name": "Pure Ghee 5kg",
+      "categoryName": "Oils & Dairy",
+      "catalogPrice": 36.0,
+      "description": "Clarified dairy butter ghee in sealed 5kg metal tins with long ambient shelf life for confectionery and traditional cooking."
+    },
+    {
+      "productId": "prod_35df06a01843",
+      "sku": "SKU-LENTIL-10",
+      "name": "Red Lentils 10kg",
+      "categoryName": "Grains",
+      "catalogPrice": 22.0,
+      "description": "Cleaned split red masoor lentils in 10kg wholesale packs, sorted for low moisture and uniform quick cooking."
+    },
+    {
+      "productId": "prod_0bc35c694193",
+      "sku": "SKU-MILK-12",
+      "name": "UHT Milk Pack 12x1L",
+      "categoryName": "Oils & Dairy",
+      "catalogPrice": 19.0,
+      "description": "Ultra-high-temperature pasteurized whole dairy milk in aseptic 1-liter cartons, twelve packs per shipping case."
+    },
+    {
+      "productId": "prod_58614cb26d09",
+      "sku": "SKU-MASALA-05",
+      "name": "Garam Masala Bulk 5kg",
+      "categoryName": "Spices",
+      "catalogPrice": 34.0,
+      "description": "Aromatic roasted whole-spice blend ground in small batches and vacuum sealed in 5kg commercial food-service bags."
+    },
+    {
+      "productId": "prod_5fa3c7f81878",
+      "sku": "SKU-COFFEE-01",
+      "name": "Roasted Coffee Beans 2kg",
+      "categoryName": "Beverages",
+      "catalogPrice": 48.0,
+      "description": "Medium-dark Arabica whole coffee beans in one-way valve 2kg bags designed for espresso bars and office pantries."
+    },
+    {
+      "productId": "prod_75fa8a196c87",
+      "sku": "SKU-SAFFRON-50G",
+      "name": "Kashmiri Saffron 50g",
+      "categoryName": "Spices",
+      "catalogPrice": 125.0,
+      "description": "Grade-A crimson saffron threads packed in airtight 50-gram glass jars for specialty food retailers and luxury catering."
+    },
+    {
+      "productId": "prod_vax_208",
+      "sku": "SKU-VAX-208",
+      "name": "CryoShield 28L Medical Vaccine Transport Cooler",
+      "categoryName": "Cold Chain",
+      "catalogPrice": 420.0,
+      "description": "Insulated portable cold-storage cooler engineered to keep vaccines, insulin, and biological vials strictly between 2 and 8 degrees Celsius for 72 hours during rural clinic transport without power."
+    },
+    {
+      "productId": "prod_cold_410",
+      "sku": "SKU-COLD-410",
+      "name": "PolarGuard -20C Phase-Change Gel Pack Kit",
+      "categoryName": "Cold Chain",
+      "catalogPrice": 145.0,
+      "description": "Reusable medical-grade sub-zero phase-change thermal gel bricks built for frozen cold-chain shipments, plasma transport, and deep-chill sample preservation."
+    },
+    {
+      "productId": "prod_log_905",
+      "sku": "SKU-LOG-905",
+      "name": "TempTrace USB Cold-Chain Data Logger",
+      "categoryName": "Cold Chain",
+      "catalogPrice": 89.0,
+      "description": "Calibrated digital temperature sensor and automatic PDF audit recorder for continuous vaccine refrigerator and cold-truck compliance monitoring with excursion alerts."
+    }
+  ],
+  "companyExclusiveProducts": {
+    "companyA": [
+      {
+        "productId": "prod_aln_771",
+        "sku": "SKU-ALN-771",
+        "name": "Al-Noor Insulated Dry-Ice Crate 40L",
+        "categoryName": "Cold Chain",
+        "catalogPrice": 290.0,
+        "description": "Heavy-duty wholesale dry-ice shipping crate exclusively stocked by Company A for chilled dairy distribution and inter-city cold cargo."
+      }
+    ],
+    "companyB": [
+      {
+        "productId": "prod_mer_882",
+        "sku": "SKU-MER-882",
+        "name": "Meridian Ultra-Low Clinical Freezer 120L",
+        "categoryName": "Cold Chain",
+        "catalogPrice": 2850.0,
+        "description": "Hospital-grade minus 40 degrees Celsius laboratory vaccine and biologics freezer exclusively stocked by Company B for enterprise medical networks."
+      }
+    ]
+  }
+}
