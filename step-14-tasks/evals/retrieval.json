@@ -1,0 +1,111 @@
+{
+  "version": "1.0",
+  "gate": {
+    "minFoundInTop3": 0.9,
+    "minAbstentionAccuracy": 1.0
+  },
+  "questions": [
+    {
+      "id": "a1",
+      "company": "companyA",
+      "query": "Can a sales rep approve a 5 percent markdown on a regular wholesale order without asking a manager?",
+      "expected": {
+        "document": "discounts",
+        "line": 1
+      }
+    },
+    {
+      "id": "a2",
+      "company": "companyA",
+      "query": "What is the highest introductory discount we can offer a brand new customer?",
+      "expected": {
+        "document": "discounts",
+        "line": 3
+      }
+    },
+    {
+      "id": "a3",
+      "company": "companyA",
+      "query": "A customer opened a carton and wants to send it back, is that allowed?",
+      "expected": {
+        "document": "returns",
+        "line": 2
+      }
+    },
+    {
+      "id": "a4",
+      "company": "companyA",
+      "query": "How many days do standard approved accounts get to pay their invoice?",
+      "expected": {
+        "document": "credit-terms",
+        "line": 1
+      }
+    },
+    {
+      "id": "a5",
+      "company": "companyA",
+      "query": "What should the warehouse do if a chilled delivery arrives warmer than 10 degrees Celsius?",
+      "expected": {
+        "document": "cold-chain",
+        "line": 3
+      }
+    },
+    {
+      "id": "a6",
+      "company": "companyA",
+      "query": "What is the parental leave duration and reimbursement policy for newborn childcare?",
+      "expected": "abstain"
+    },
+    {
+      "id": "b1",
+      "company": "companyB",
+      "query": "How much discount can an account executive approve without deal desk escalation?",
+      "expected": {
+        "document": "discounts",
+        "line": 1
+      }
+    },
+    {
+      "id": "b2",
+      "company": "companyB",
+      "query": "Can a hospital network get Net 60 payment terms on invoices?",
+      "expected": {
+        "document": "credit-terms",
+        "line": 2
+      }
+    },
+    {
+      "id": "b3",
+      "company": "companyB",
+      "query": "What fee applies to discretionary returns of non-defective items, and who is exempt?",
+      "expected": {
+        "document": "returns",
+        "line": 3
+      }
+    },
+    {
+      "id": "b4",
+      "company": "companyB",
+      "query": "What temperature range and monitoring equipment are required for vaccine deliveries?",
+      "expected": {
+        "document": "cold-chain",
+        "line": 1
+      }
+    },
+    {
+      "id": "b5",
+      "company": "companyB",
+      "query": "How long must minus 20 degree biological shipments hold their temperature with gel packs?",
+      "expected": {
+        "document": "cold-chain",
+        "line": 2
+      }
+    },
+    {
+      "id": "b6",
+      "company": "companyB",
+      "query": "How do software engineers expense ergonomic standing desks and home internet bills?",
+      "expected": "abstain"
+    }
+  ]
+}

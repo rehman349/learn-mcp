@@ -1,0 +1,61 @@
+{
+  "name": "learn-mcp-step-14",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:widgets && wrangler dev",
+    "build": "npm run build:widgets",
+    "build:widgets": "node scripts/build-widgets.ts && node scripts/build-skills.ts",
+    "build:skills": "node scripts/build-skills.ts",
+    "deploy": "npm run build:widgets && wrangler deploy",
+    "typecheck": "npm run build:widgets && wrangler types && tsc",
+    "test": "npm run build:widgets && vitest run && vitest run --config vitest.tenancy.config.ts && npm run eval:retrieval:ci",
+    "test:workers": "npm run build:widgets && vitest run",
+    "test:tenancy": "vitest run --config vitest.tenancy.config.ts",
+    "embed": "node scripts/embed-documents.ts",
+    "embed:prod": "node scripts/embed-documents.ts --prod",
+    "eval:retrieval": "node scripts/eval-retrieval.ts",
+    "eval:retrieval:ci": "node scripts/eval-retrieval.ts --mode=test",
+    "eval:retrieval:real": "node scripts/eval-retrieval.ts --mode=real",
+    "db:migrate:local": "wrangler d1 migrations apply learn-mcp-step-13-auth --local",
+    "db:migrate:remote": "wrangler d1 migrations apply learn-mcp-step-13-auth --remote",
+    "db:migrate:all": "node scripts/migrate-all-tenants.ts",
+    "db:migrate:all:prod": "node scripts/migrate-all-tenants.ts --prod",
+    "db:neon:setup-role": "node scripts/setup-app-role.ts",
+    "db:neon:setup-role:prod": "node scripts/setup-app-role.ts --prod",
+    "db:neon:seed": "node scripts/seed-org.ts",
+    "db:neon:seed:prod": "node scripts/seed-org.ts --prod",
+    "db:tenant:set-tier": "node scripts/set-tenant-tier.ts",
+    "db:tenant:set-tier:prod": "node scripts/set-tenant-tier.ts --prod"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.28",
+    "@better-auth/mcp": "1.7.28",
+    "@better-auth/oauth-provider": "1.7.28",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "better-auth": "1.7.28",
+    "pg": "8.16.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.15.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "4.1.12",
+    "wrangler": "4.168.0"
+  },
+  "overrides": {
+    "@better-auth/core": "1.7.28"
+  }
+}
