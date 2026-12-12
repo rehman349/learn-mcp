@@ -1,0 +1,32 @@
+{
+  "name": "learn-mcp-step-09",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-30",
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-09-auth",
+      "database_id": "44cf4583-dd75-4f4f-8bc8-1a7fc3c4f0ed",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "TENANT_SETTINGS",
+      "id": "2cab9ac1d7714d57b138b4d93d5342c5"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE_SHARED",
+      "id": "b79b746769674fba9702a2eca287b825"
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "116a328bc4984db4954886c11080db76"
+    }
+  ]
+}

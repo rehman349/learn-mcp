@@ -1,0 +1,54 @@
+import path from "node:path";
+import {
+  cloudflareTest,
+  readD1Migrations,
+} from "@cloudflare/vitest-pool-workers";
+import { defineConfig } from "vitest/config";
+
+process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_SHARED ??=
+  "postgresql://placeholder:placeholder@127.0.0.1:5432/neondb";
+process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE ??=
+  "postgresql://placeholder:placeholder@127.0.0.1:5432/stockroom_enterprise";
+
+export default defineConfig(async () => {
+  const migrationsPath = path.join(import.meta.dirname, "migrations");
+  const migrations = await readD1Migrations(migrationsPath);
+
+  return {
+    resolve: {
+      alias: {
+        "pg-protocol": path.resolve(
+          import.meta.dirname,
+          "node_modules/pg-protocol/dist/index.js",
+        ),
+      },
+    },
+    test: {
+      include: [
+        "tests/tenancy/helpers.spec.ts",
+        "tests/tenancy/mcp-isolation.spec.ts",
+        "tests/widgets/mcp-apps.spec.ts",
+      ],
+    },
+    plugins: [
+      cloudflareTest({
+        remoteBindings: false,
+        wrangler: {
+          configPath: "./wrangler.jsonc",
+        },
+        miniflare: {
+          compatibilityDate: "2026-08-22",
+          bindings: {
+            BETTER_AUTH_SECRET:
+              "test-secret-key-with-at-least-32-characters-0008",
+            BETTER_AUTH_URL: "http://localhost",
+            EMBEDDER_MODE: "test",
+            DATABASE_SHARED_URL: "",
+            DATABASE_ENTERPRISE_URL: "",
+            TEST_MIGRATIONS: migrations,
+          },
+        },
+      }),
+    ],
+  };
+});
