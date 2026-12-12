@@ -43,4 +43,4 @@ Done when: Step 10 exposes the `io.modelcontextprotocol/skills` extension (`mont
 
 ## Step 10 Defence Video
 
-- Recording link: [TBD]
+- Recording link: https://drive.google.com/file/d/1jmvoKCH57wFeNANWz6LHefyc6cHEWNFb/view?usp=sharing
