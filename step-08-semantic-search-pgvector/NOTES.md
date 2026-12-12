@@ -148,5 +148,5 @@ Planning Time: 0.315 ms | Execution Time: 0.332 ms
 
 ## Milestone 2 Project Defence Video
 
-- **Defence Video Link:** [TBD - add recording link before tagging `step-08-done`]
+- **Defence Video Link:** https://drive.google.com/file/d/1MINY2MdJTCqB7qjY28FKpDnE93-6KvH7/view?usp=sharing
 - **Cross-Client Screenshots:** Capture `claude.png` and `chatgpt.png` showing a cited policy answer and an abstention before committing and tagging `step-08-done`.
