@@ -43,7 +43,7 @@ https://learn-mcp-step-18.ikhansahab23.workers.dev/mcp
 
 ## Project Defence Video
 
-- Defence video link (up to 5 minutes): PENDING_RECORDING_LINK
+- Defence video link (up to 5 minutes): https://drive.google.com/file/d/1BdMv9v8VTlLO5pI5LyhSQKd2BEuXrSO_/view?usp=sharing
 
 ## Reflection
 
