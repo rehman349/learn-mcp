@@ -1,0 +1,13 @@
+ENVIRONMENT=development
+RELEASE_VERSION=1.0.0
+BETTER_AUTH_SECRET=replace-with-32-plus-byte-random-secret
+BETTER_AUTH_URL=http://localhost:8787
+CONFIRMATION_HMAC_SECRET=replace-with-32-plus-byte-random-hmac-secret
+DATABASE_URL=postgresql://stockroom_app:replace-with-app-role-password@ep-staging-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_STAGING_ADMIN_URL=postgresql://neondb_owner:replace-with-owner-password@ep-staging-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_PROD_URL=postgresql://stockroom_app:replace-with-app-role-password@ep-prod-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_PROD_ADMIN_URL=postgresql://neondb_owner:replace-with-owner-password@ep-prod-example.region.aws.neon.tech/neondb?sslmode=require
+OPENAI_API_KEY=replace-with-openai-api-key
+ANTHROPIC_API_KEY=replace-with-anthropic-api-key-for-optional-evals
+EVAL_MCP_SERVER_URL=https://learn-mcp-step-21-staging.example.workers.dev/mcp
+EVAL_MCP_BEARER_TOKEN=replace-with-oauth-bearer-token-for-live-evals
