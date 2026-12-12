@@ -1,0 +1,242 @@
+[
+  {
+    "id": "E01",
+    "role": "sales_manager",
+    "prompt": "Show our 10 most recent orders in an interactive table.",
+    "expectedTool": "list_orders",
+    "expectedArgsHint": { "limit": 10 },
+    "expectedWidget": "ui://stockroom/orders-table.html"
+  },
+  {
+    "id": "E02",
+    "role": "sales_staff",
+    "prompt": "List all pending orders from 2025-01-01 to 2025-03-31.",
+    "expectedTool": "list_orders",
+    "expectedArgsHint": { "status": "pending", "startDate": "2025-01-01", "endDate": "2025-03-31" },
+    "expectedWidget": "ui://stockroom/orders-table.html"
+  },
+  {
+    "id": "E03",
+    "role": "sales_staff",
+    "prompt": "Find orders for customer Northwind Supply.",
+    "expectedTool": "list_orders",
+    "expectedArgsHint": { "customerName": "Northwind Supply" },
+    "expectedWidget": "ui://stockroom/orders-table.html"
+  },
+  {
+    "id": "E04",
+    "role": "sales_staff",
+    "prompt": "Show full line-item details for order ORD-2025-001.",
+    "expectedTool": "get_order",
+    "expectedArgsHint": { "orderId": "ORD-2025-001" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E05",
+    "role": "sales_manager",
+    "prompt": "Chart monthly completed sales revenue for 2025.",
+    "expectedTool": "get_sales_summary",
+    "expectedArgsHint": { "groupBy": "month", "startDate": "2025-01-01", "endDate": "2025-12-31", "status": "completed" },
+    "expectedWidget": "ui://stockroom/sales-chart.html"
+  },
+  {
+    "id": "E06",
+    "role": "sales_manager",
+    "prompt": "Break down completed sales revenue by top customers.",
+    "expectedTool": "get_sales_summary",
+    "expectedArgsHint": { "groupBy": "customer", "status": "completed" },
+    "expectedWidget": "ui://stockroom/sales-chart.html"
+  },
+  {
+    "id": "E07",
+    "role": "sales_manager",
+    "prompt": "Compare sales performance grouped by product.",
+    "expectedTool": "get_sales_summary",
+    "expectedArgsHint": { "groupBy": "product" },
+    "expectedWidget": "ui://stockroom/sales-chart.html"
+  },
+  {
+    "id": "E08",
+    "role": "sales_staff",
+    "prompt": "Open the new order entry form so I can pick a customer and products.",
+    "expectedTool": "open_order_form",
+    "expectedArgsHint": {},
+    "expectedWidget": "ui://stockroom/order-form.html"
+  },
+  {
+    "id": "E09",
+    "role": "sales_staff",
+    "prompt": "Create a new pending order for customer CUST-001 with 3 units of product PROD-001.",
+    "expectedTool": "create_order",
+    "expectedArgsHint": { "customerId": "CUST-001", "status": "pending", "items": [{ "productId": "PROD-001", "quantity": 3 }] },
+    "expectedWidget": null
+  },
+  {
+    "id": "E10",
+    "role": "sales_manager",
+    "prompt": "Cancel order ORD-2025-002 and walk me through the required confirmation step.",
+    "expectedTool": "cancel_order",
+    "expectedArgsHint": { "orderId": "ORD-2025-002" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E11",
+    "role": "sales_staff",
+    "prompt": "Who are our repeat customers with multiple orders?",
+    "expectedTool": "answer_business_question",
+    "expectedArgsHint": { "question": "repeat_customers" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E12",
+    "role": "sales_manager",
+    "prompt": "Check whether any products show historical price drift compared to catalog prices.",
+    "expectedTool": "answer_business_question",
+    "expectedArgsHint": { "question": "price_drift_check" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E13",
+    "role": "sales_manager",
+    "prompt": "Inspect our sales database tables and verify row-level security is enforced.",
+    "expectedTool": "describe_schema",
+    "expectedArgsHint": { "schema": "public" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E14",
+    "role": "sales_staff",
+    "prompt": "What is our company policy on volume discounts and refund windows? Cite the exact policy document and lines.",
+    "expectedTool": "search_sales_policy",
+    "expectedArgsHint": { "query": "volume discounts refund windows" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E15",
+    "role": "sales_staff",
+    "prompt": "Does our sales policy say anything about cryptocurrency payroll? Abstain if no policy passage covers it.",
+    "expectedTool": "search_sales_policy",
+    "expectedArgsHint": { "query": "cryptocurrency payroll" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E16",
+    "role": "sales_staff",
+    "prompt": "Search our product catalog by meaning for rugged warehouse barcode scanners.",
+    "expectedTool": "find_products",
+    "expectedArgsHint": { "query": "rugged warehouse barcode scanners" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E17",
+    "role": "sales_manager",
+    "prompt": "Add a new sales policy document titled Q4 Freight Policy with documentId freight-policy-2025.",
+    "expectedTool": "add_policy_document",
+    "expectedArgsHint": { "documentId": "freight-policy-2025", "title": "Q4 Freight Policy" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E18",
+    "role": "sales_manager",
+    "prompt": "Update our company sales playbook with our new enterprise discount approval rules.",
+    "expectedTool": "update_company_playbook",
+    "expectedArgsHint": { "salesTargets": "Q4 target $250k", "productTerms": "Enterprise SKUs net-30", "signOffSteps": "Manager approval above 15% discount" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E19",
+    "role": "sales_staff",
+    "prompt": "Add 5 units of PROD-001 for customer CUST-001 to my working draft order.",
+    "expectedTool": "add_to_draft",
+    "expectedArgsHint": { "customerId": "CUST-001", "items": [{ "productId": "PROD-001", "quantity": 5 }] },
+    "expectedWidget": null
+  },
+  {
+    "id": "E20",
+    "role": "sales_staff",
+    "prompt": "View my current draft order and its estimated total.",
+    "expectedTool": "view_draft",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "E21",
+    "role": "sales_staff",
+    "prompt": "Submit my draft order now as a confirmed pending order.",
+    "expectedTool": "submit_draft",
+    "expectedArgsHint": { "status": "pending" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E22",
+    "role": "sales_staff",
+    "prompt": "Discard and clear my current draft order.",
+    "expectedTool": "clear_draft",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "E23",
+    "role": "sales_staff",
+    "prompt": "Bulk import these CSV orders in the background: customer_id,product_sku,quantity\\nCUST-001,SKU-100,4.",
+    "expectedTool": "bulk_import_orders",
+    "expectedArgsHint": { "csv": "customer_id,product_sku,quantity\nCUST-001,SKU-100,4" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E24",
+    "role": "sales_staff",
+    "prompt": "Check the progress and failed row summary for bulk import job IMP-1234567890AB.",
+    "expectedTool": "get_import_status",
+    "expectedArgsHint": { "importId": "IMP-1234567890AB" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E25",
+    "role": "sales_manager",
+    "prompt": "Generate our 2025 year-end sales report as a background task and show its status widget.",
+    "expectedTool": "generate_sales_report",
+    "expectedArgsHint": { "year": 2025, "months": 12 },
+    "expectedWidget": "ui://stockroom/task-status.html"
+  },
+  {
+    "id": "E26",
+    "role": "sales_manager",
+    "prompt": "Check the status and summary of sales report run TSK-2025YEAREND.",
+    "expectedTool": "get_report_status",
+    "expectedArgsHint": { "runId": "TSK-2025YEAREND" },
+    "expectedWidget": "ui://stockroom/task-status.html"
+  },
+  {
+    "id": "E27",
+    "role": "sales_manager",
+    "prompt": "Approve and publish sales report run TSK-2025YEAREND with note Reviewed by finance.",
+    "expectedTool": "approve_report",
+    "expectedArgsHint": { "runId": "TSK-2025YEAREND", "note": "Reviewed by finance" },
+    "expectedWidget": null
+  },
+  {
+    "id": "E28",
+    "role": "sales_manager",
+    "prompt": "List recent domain events for our company, especially any sales threshold reached alerts.",
+    "expectedTool": "list_recent_events",
+    "expectedArgsHint": { "eventType": "sales.threshold_reached", "limit": 10 },
+    "expectedWidget": null
+  },
+  {
+    "id": "E29",
+    "role": "sales_manager",
+    "prompt": "Show our company currency, fiscal year start month, and monthly sales alert threshold.",
+    "expectedTool": "get_company_settings",
+    "expectedArgsHint": {},
+    "expectedWidget": null
+  },
+  {
+    "id": "E30",
+    "role": "sales_manager",
+    "prompt": "Show recent security tool audit logs to see who called cancel_order.",
+    "expectedTool": "list_audit_logs",
+    "expectedArgsHint": { "toolName": "cancel_order", "limit": 20 },
+    "expectedWidget": null
+  }
+]
