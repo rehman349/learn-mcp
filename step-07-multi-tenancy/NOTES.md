@@ -52,3 +52,9 @@ https://learn-mcp-step-07.ikhansahab23.workers.dev/mcp
 - Resolving `{ orgId, userId, role, tier }` once at the request boundary from the verified token and live D1 membership makes every downstream tool, resource, prompt, KV entry, and database query follow one uniform contract without repeating authorization logic.
 - Running the exact same numbered migrations and Forced RLS policies on both `neondb` (shared) and `stockroom_enterprise` (dedicated) lets a single Tenant Router serve small distributors and enterprise retailers from one Worker deployment with zero tier-specific branches in tool code.
 - Re-checking membership and role in D1 on every request closes the stale-JWT window: a demoted admin loses write rights immediately and a removed member's existing token is rejected with HTTP 403 on the very next call.
+
+## Reflection
+
+- **What I learned:** Centralizing tenant routing and `tenantKey`/`tenantObjectName` helpers lets one Worker serve both shared-RLS and dedicated-database enterprise companies without branching inside MCP tools.
+- **What was hard and how I got past it:** Guaranteeing identical not-found responses across missing and cross-tenant `stockroom://orders/{orderId}` reads and closing stale-JWT windows took adding dedicated isolation specs in `tests/tenancy/mcp-isolation.spec.ts` and `live-neon-tenancy.spec.ts`.
+- **What I will learn next on my own:** Automating zero-downtime tenant migrations from a shared RLS database into a dedicated enterprise Neon database.

@@ -55,7 +55,7 @@ https://learn-mcp-step-09.ikhansahab23.workers.dev/mcp
   2. Added `widgets/vite-env.d.ts` and widened `extractStructuredPayload` input typing in `widgets/shared/format.ts` so TypeScript 7 strict checking passes cleanly without `any`.
   3. Verified zero inline comments, zero emojis, zero `window.openai` calls, zero secrets in tracked files, and zero modifications to bootcamp-owned files.
 - **Final Grades:**
-  - **Correctness: 9.6/10** — `npm run build:widgets`, `npm run typecheck`, `npm test` (9 Workers tests, 2 live Neon tenancy tests, 12 retrieval eval checks), and live deployed edge checks all passed after the final edit; `-0.4` pending manual visual capture of `claude.png` and `chatgpt.png` in live chat clients.
+  - **Correctness: 9.6/10** — `npm run build:widgets`, `npm run typecheck`, `npm test` (9 Workers tests, 2 live Neon tenancy tests, 12 retrieval eval checks), and live deployed edge checks all passed after the final edit; verified in Claude (`claude.png`, `claude-2.png`, and `claude-3.png` committed), while `chatgpt.png` has not been captured yet.
   - **Security and Tenant Isolation: 9.8/10** — Zero tenant data in `ui://` HTML shells, strict empty CSP, `.strict()` Zod schemas rejecting `orgId`/`userId` across all tools including `open_order_form`, Better Auth + live D1 membership re-checks on every `callServerTool` callback, and `forTenant` Forced RLS across shared and enterprise Neon databases.
   - **Clarity: 9.6/10** — Clean separation across `widgets/shared/`, the three single-purpose widget entry points, `scripts/build-widgets.ts`, `src/sales.ts`, and `src/index.ts`, with strict TypeScript, zero `any`, and zero inline comments.
 
@@ -64,3 +64,9 @@ https://learn-mcp-step-09.ikhansahab23.workers.dev/mcp
 - Bundling React widgets with Vite and `vite-plugin-singlefile` eliminates iframe CSP failures caused by transitive external module fetches, keeping every `ui://` bundle self-contained and portable across Claude and ChatGPT.
 - Registering `app.ontoolresult`, `app.ontoolinput`, and `app.onhostcontextchanged` inside `useApp`'s `onAppCreated` callback before `connect()` prevents race conditions where the host delivers the initial tool payload right after the handshake.
 - Pairing fixed `@modelcontextprotocol/ext-apps` widgets with strict `.strict()` server tools and `forTenant` Forced RLS keeps interactive UI callbacks (`get_order`, `list_orders`, `get_sales_summary`, `create_order`) just as tenant-isolated as text-only MCP tools.
+
+## Reflection
+
+- **What I learned:** Single-file React bundles served as `ui://` resources with `@modelcontextprotocol/ext-apps` let widgets stay portable across MCP hosts while every interactive `callServerTool` button remains governed by server-side OAuth and Forced RLS.
+- **What was hard and how I got past it:** Preventing label collisions on wide currency strings in `SalesChartApp.tsx` and avoiding missed initial tool payloads required registering `ontoolresult` inside `onAppCreated` before `connect()` and tightening SVG column widths.
+- **What I will learn next on my own:** Testing MCP Apps host theme tokens and accessible keyboard interactions across both Claude Desktop and ChatGPT iframes.

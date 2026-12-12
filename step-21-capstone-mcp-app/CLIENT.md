@@ -52,6 +52,7 @@ Deliver **Stockroom Inventory**, a multi-tenant remote MCP App connecting direct
 ### Proposed Monthly Retainer Price
 - **Monthly SaaS + FDE Support Price:** **$450 / month** per distributor (includes hosting, backups, CI/CD updates, and 2 hours/month of playbook/catalog tuning).
 - **Client ROI:** Cutting expiry write-offs by even 30% saves Al-Noor ~$1,260/month, delivering a ~2.8x monthly return on top of eliminating manual Excel/WhatsApp reconciliation.
+- **Client Reaction to Price:** Tariq Mahmood noted that $450/month is reasonable against their ~$4,200/month write-off baseline but declined an upfront annual contract without live numbers; both Tariq and Hina agreed to start with a paid 30-day pilot at $450/month tied to tracking 14-day expiry write-offs and stockouts before committing to an annual retainer.
 
 ---
 

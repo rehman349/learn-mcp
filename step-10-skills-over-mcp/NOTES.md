@@ -44,3 +44,9 @@ Done when: Step 10 exposes the `io.modelcontextprotocol/skills` extension (`mont
 ## Step 10 Defence Video
 
 - Recording link: https://drive.google.com/file/d/1jmvoKCH57wFeNANWz6LHefyc6cHEWNFb/view?usp=sharing
+
+## Reflection
+
+- **What I learned:** Exposing a shared review skill alongside per-company playbooks via `io.modelcontextprotocol/skills` delivers repeatable domain workflows on demand without inflating tool descriptions or leaking rules across tenants.
+- **What was hard and how I got past it:** Enforcing atomic playbook versioning with `sha256:` digests, `cacheScope: "private"`, and prompt-injection quarantine across code fences required isolating lookup hardening (`Object.hasOwn`) and proving cross-tenant refusal in `tests/skills/skills-over-mcp.spec.ts`.
+- **What I will learn next on my own:** Tracking client adoption of SEP-2640 Skills over MCP and designing clean plain-tool fallbacks when hosts do not advertise the extension.

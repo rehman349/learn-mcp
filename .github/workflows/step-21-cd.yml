@@ -1,0 +1,138 @@
+name: Step 21 Capstone CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "step-21-capstone-mcp-app/**"
+      - ".github/workflows/step-21-cd.yml"
+  pull_request:
+    paths:
+      - "step-21-capstone-mcp-app/**"
+      - ".github/workflows/step-21-cd.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Build, Typecheck, Workers Tests & 25-Prompt Evals
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-21-capstone-mcp-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: step-21-capstone-mcp-app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build widgets and skill bundle
+        run: npm run build:widgets
+
+      - name: Typecheck with Wrangler types and TypeScript
+        run: npm run typecheck
+
+      - name: Check architecture boundaries
+        run: npm run check:architecture
+
+      - name: Run Workers runtime security, isolation, and extras test suite
+        run: npm run test:workers
+
+      - name: Run 25-prompt evaluation gate
+        run: npm run evals:ci
+
+  deploy-staging:
+    name: Deploy Staging and Verify
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-21-capstone-mcp-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: step-21-capstone-mcp-app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build widgets and skill bundle
+        run: npm run build:widgets
+
+      - name: Deploy staging Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy:staging
+
+      - name: Verify staging /health and unauthenticated /mcp
+        env:
+          STAGING_URL: ${{ vars.STEP21_STAGING_URL }}
+        run: |
+          URL="${STAGING_URL:-https://learn-mcp-step-21-staging.ikhansahab23.workers.dev}"
+          curl -fsS "${URL}/health"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "${URL}/mcp" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}')
+          if [ "$STATUS" != "401" ]; then
+            echo "Expected 401 on unauthenticated /mcp, got $STATUS"
+            exit 1
+          fi
+
+      - name: Run staging evaluation gate
+        run: npm run evals:ci
+
+  deploy-production:
+    name: Deploy Production (Manual Approval)
+    needs: deploy-staging
+    environment: production
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-21-capstone-mcp-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: step-21-capstone-mcp-app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build widgets and skill bundle
+        run: npm run build:widgets
+
+      - name: Deploy production Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy:prod
+
+      - name: Verify production /health and unauthenticated /mcp
+        env:
+          PROD_URL: ${{ vars.STEP21_PROD_URL }}
+        run: |
+          URL="${PROD_URL:-https://learn-mcp-step-21.ikhansahab23.workers.dev}"
+          curl -fsS "${URL}/health"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "${URL}/mcp" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}')
+          if [ "$STATUS" != "401" ]; then
+            echo "Expected 401 on unauthenticated /mcp, got $STATUS"
+            exit 1
+          fi

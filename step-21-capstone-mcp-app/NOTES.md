@@ -73,7 +73,8 @@ Clients that do not yet advertise `io.modelcontextprotocol/skills` (such as Chat
 ## Evaluation Summary (25 Prompts)
 
 - Evaluation suite: `evals/inventory-prompts.json` (25 prompts covering morning KPIs, FEFO expiry alerts, low-stock runway, stock movements, supplier directory, multi-turn DO draft building, PO approval & delivery workflows, HMAC-sealed destructive confirmations, RBAC denials, prompt injection resilience, cross-tenant refusal, and composed briefings).
-- Full per-prompt results: [evals/RESULTS.md](evals/RESULTS.md) — **25/25 PASS (100%)**.
+- Full per-prompt results: [evals/RESULTS.md](evals/RESULTS.md) — **25/25 PASS (Offline / Static Contract Check)**; live Claude API MCP-connector eval execution is pending API credit/run.
+- **Infrastructure note:** Due to the Cloudflare Free plan's 10-D1 limit and 10-Hyperdrive limit, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets.
 
 ---
 
@@ -95,7 +96,7 @@ Clients that do not yet advertise `io.modelcontextprotocol/skills` (such as Chat
 
 ## 3-Minute Demo Script
 
-1. **0:00 - 0:40 (Problem & Executive Overview):** Sign in as Crescent MedSupply manager in Claude and ask for the morning warehouse overview (`get_inventory_kpis` -> `InventoryKpiCard` shows total valuation, low-stock SKUs, expiring/expired FEFO batches, and pending POs).
+1. **0:00 - 0:40 (Problem & Executive Overview):** Sign in as Al-Noor Pharma & FMCG Distribution manager in Claude and ask for the morning warehouse overview (`get_inventory_kpis` -> `InventoryKpiCard` shows total valuation, low-stock SKUs, expiring/expired FEFO batches, and pending POs).
 2. **0:40 - 1:25 (FEFO Expiry & Multi-Turn DO Reorder):** Ask for SKUs expiring within 14 days (`list_stock_levels` -> `StockTable` highlights expired and expiring-soon batches with Days-of-Stock Runway). Add low-stock SKUs across two turns into `PurchaseOrderDraft` (`add_to_po_draft` -> `ReorderForm`) and submit (`submit_po_draft` -> starts `PoApprovalWorkflow`).
 3. **1:25 - 2:20 (Workflow Approval, Cost Variance & Security Guardrails):** Inspect the submitted PO (`PurchaseOrderCard` flags supplier unit-cost variance above baseline), approve as manager (`approve_purchase_order`), confirm delivery to auto-receive FEFO batches (`confirm_po_delivery`), and demonstrate HMAC-sealed confirmation when requesting a PO cancellation or expired-batch write-off.
 4. **2:20 - 3:00 (Multi-Tenant Proof & Handover):** Switch to Harbor Fresh Wholesale to show completely isolated SKUs, POs, and private company reorder playbook, then show 13/13 passing Workers tests and 25/25 evals in CI.

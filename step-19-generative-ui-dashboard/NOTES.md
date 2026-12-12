@@ -41,7 +41,12 @@ All 5 widgets share `widgets/shared/theme.css`, `widgets/src/shared/theme.ts`, a
 
 - 20-prompt dashboard evaluation suite: [evals/DASHBOARD_RESULTS.md](./evals/DASHBOARD_RESULTS.md)
   - Offline CI (`npm run evals:dashboard:ci`): **20/20 (100.0%) PASS**
-  - Claude (`claude.ai` / Desktop) and ChatGPT manual verification columns ready for live capture.
+  - OpenAI model tool-selection run (`--provider openai`): **18/20 (90.0%)** — evaluated `gpt-4o-mini` tool selection against tool schemas extracted from `src/index.ts`, not live calls to the deployed MCP Worker. Live Claude API MCP-connector evals (`--provider anthropic`) are pending API credit/run.
+  - Client verification: verified in Claude (`claude.png` committed); `chatgpt.png` is pending.
+
+## Infrastructure Notes
+
+- **Shared D1 and Neon connection:** Due to the Cloudflare Free plan's 10-database D1 cap and 10-Hyperdrive cap, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets rather than Hyperdrive bindings.
 
 ## Retrospective: Where Generative UI Worked Well vs. Where a Fixed UI Is Better
 

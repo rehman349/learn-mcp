@@ -105,3 +105,9 @@ Executed `npm run test:matrix` (`test/data-matrix.integration.spec.ts`) against 
 - Row-level security protects rows inside Postgres, but production multi-tenancy still leaks if surrounding layers are overlooked: Hyperdrive's query cache does not see `app.tenant_id` and must stay disabled, `TRUNCATE` bypasses RLS and must be revoked from both the app role and table owner, and error messages or pagination cursors must never disclose another tenant's records.
 - Planting deliberate defects (missing `WHERE org_id`, weakened `WITH CHECK`, and bypassing `forTenant`) against a real database proves the test suite actually catches regressions instead of giving false confidence.
 - Separating `step-06-dev` from `step-06` behind Hyperdrive with dedicated `stockroom_app` credentials keeps destructive testing isolated from production while reusing warm pooled connections at the edge.
+
+## Reflection
+
+- **What I learned:** Production Postgres multi-tenancy depends on the layers around RLS—disabling Hyperdrive query caching, revoking `TRUNCATE`, enforcing keyset pagination, and using read-only transactions by default.
+- **What was hard and how I got past it:** Emulating Hyperdrive cleanly in Vitest without putting any database URL in `wrangler.jsonc` required aliasing `pg-protocol` and verifying three deliberately planted isolation bugs against `step-06-dev`.
+- **What I will learn next on my own:** Tuning Postgres connection pool limits and statement timeouts for high-concurrency edge Workers behind Hyperdrive.

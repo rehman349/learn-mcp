@@ -25,6 +25,11 @@ https://learn-mcp-step-16.ikhansahab23.workers.dev/mcp
 4. Commit `claude.png` and `chatgpt.png`, verify `git status`, commit in GitHub Desktop, and tag `step-16-done`.
 
 
+## Client Verification & Infrastructure Notes
+
+- **Client status:** Verified in Claude (`claude.png` committed); `chatgpt.png` has not been captured yet.
+- **Shared D1 and Neon connection:** Due to the Cloudflare Free plan's 10-D1 limit and 10-Hyperdrive limit, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets.
+
 ## Reflection
 
 - **What I learned:** Treating OAuth scopes, HMAC-sealed destructive confirmations, `<untrusted_data>` delimiters, and append-only audit logs as server-side invariants keeps security enforceable regardless of how a model phrases a call.

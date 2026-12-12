@@ -61,4 +61,13 @@ In this step, CSV text travels inline inside the `bulk_import_orders` tool argum
 | Security & Tenant Isolation | 9.8 / 10 | Every queue message carries the validated Step 07 `TenantEnvelope` (`orgId`, `userId`, `requestId`); consumer re-checks D1 `member` authority and live tenant DB tier on every batch (refusing both mid-import user removal and mid-import role demotion with zero writes); `order_imports` and `order_import_rows` enforce Forced RLS + `NOBYPASSRLS` + revoked `TRUNCATE` across both Neon databases; `get_import_status` filters by both `org_id` and `started_by_user_id`; `.strict()` Zod schemas reject `org_id`/`user_id`; zero secrets in tracked files. |
 | Clarity | 9.6 / 10 | Clean separation between CSV/queue/import domain logic (`src/imports.ts`), schema migration (`0011_bulk_order_imports.sql`), MCP registration and `queue()` export (`src/index.ts`), and focused test suite (`tests/queues/bulk-import.spec.ts`), with zero inline comments, zero emojis, and complete plain-English documentation in `NOTES.md`. |
 
-Pending human verification (Step 5 of the Panaversity AI Method): live interactive tests in Claude (`claude.ai` / Claude Desktop) and ChatGPT custom MCP server, capturing `claude.png` and `chatgpt.png`, reviewing the diff in GitHub Desktop, committing, and tagging `step-12-done`.
+## Client Verification & Infrastructure Notes
+
+- **Client status:** Verified in Claude (`claude.png` committed); `chatgpt.png` has not been captured yet.
+- **Neon connection:** Due to the Cloudflare Free plan's 10-Hyperdrive limit (allocated across Steps 06–11), Steps 12–21 connect to Neon via encrypted Worker secrets rather than Hyperdrive bindings.
+
+## Reflection
+
+- **What I learned:** Offloading CSV bulk imports into 50-row Cloudflare Queue batches carrying a signed `TenantEnvelope` keeps tool latency low while preserving strict tenant isolation, idempotency, and dead-letter recovery.
+- **What was hard and how I got past it:** Preventing a user who was removed or demoted mid-import from continuing to write rows required re-checking D1 organization membership on every batch in the queue consumer and verifying both cases in `tests/queues/bulk-import.spec.ts`.
+- **What I will learn next on my own:** Designing dead-letter queue replay tooling and backpressure controls for high-volume multi-tenant ingestion pipelines.

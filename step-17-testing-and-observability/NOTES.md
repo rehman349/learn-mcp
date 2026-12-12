@@ -43,6 +43,7 @@ https://learn-mcp-step-17.ikhansahab23.workers.dev/mcp
   Architecture check failed with 1 violation(s).
   ```
 - Reverted `src/sales.ts` and re-ran `npm run check:architecture` (`PASS: All architecture boundary checks passed.`), `npm run typecheck`, `npm run test:workers`, and `npm run evals:ci`.
+- **Infrastructure note:** Due to the Cloudflare Free plan's 10-D1 limit and 10-Hyperdrive limit, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets.
 
 ## Reflection
 

@@ -52,6 +52,11 @@ Use these prompts in Claude and ChatGPT to verify billing end-to-end and capture
 4. **Verify post-upgrade state (`PlanUsage` widget)**:
    `Refresh my company plan and confirm our Pro limits are active.`
 
+## Infrastructure & Architecture Notes
+
+- **Shared D1 and Neon connection:** Due to the Cloudflare Free plan's 10-D1 limit and 10-Hyperdrive limit, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets.
+- **Module boundaries:** Documented in [ARCHITECTURE.md](./ARCHITECTURE.md) and enforced via `npm run check:architecture` (`bash scripts/check-architecture.sh`).
+- **Client status:** Verified in Claude (`claude.png` committed); `chatgpt.png` has not been captured yet.
 
 ## Reflection
 

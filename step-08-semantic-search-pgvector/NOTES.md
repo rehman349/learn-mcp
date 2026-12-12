@@ -149,4 +149,10 @@ Planning Time: 0.315 ms | Execution Time: 0.332 ms
 ## Milestone 2 Project Defence Video
 
 - **Defence Video Link:** https://drive.google.com/file/d/1MINY2MdJTCqB7qjY28FKpDnE93-6KvH7/view?usp=sharing
-- **Cross-Client Screenshots:** Capture `claude.png` and `chatgpt.png` showing a cited policy answer and an abstention before committing and tagging `step-08-done`.
+- **Cross-Client Screenshots:** Verified in Claude (`claude.png` and `claude-2.png` committed); `chatgpt.png` has not been captured yet.
+
+## Reflection
+
+- **What I learned:** Storing 1,024-dim `bge-m3` vectors in Neon `pgvector` under the same Forced RLS policies as transactional tables gives tenant-scoped semantic search with citations and abstention without syncing a separate vector store.
+- **What was hard and how I got past it:** Setting a defensible abstention threshold instead of guessing required measuring cosine similarity across a fixed 12-question eval set (`0.4396` off-topic vs `0.6874+` answerable) and running `embed()` before opening DB transactions.
+- **What I will learn next on my own:** Combining reciprocal rank fusion (`pgvector` + `tsvector`) with automated retrieval regressions on larger multi-document corpora.

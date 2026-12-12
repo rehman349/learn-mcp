@@ -76,3 +76,9 @@ npm run deploy
 
 - Binding `org_id` into the JWT is necessary but insufficient on its own: checking `lookupActiveMembership` against D1 on every `/mcp` request ensures a removed or demoted user loses access immediately rather than waiting for token expiration.
 - Custom `/login` and `/consent` UIs must validate signed Better Auth `oauth_query` parameters (`verifyOAuthQueryParams`), pin `BETTER_AUTH_URL` to prevent `Host`-header spoofing, and enforce strict SSRF guards on CIMD metadata fetches.
+
+## Reflection
+
+- **What I learned:** Combining Better Auth OAuth 2.1 with live D1 organization membership checks on every `/mcp` request closes the gap between token issuance and real-time role or membership revocation.
+- **What was hard and how I got past it:** Handling stale `activeOrganizationId` cookies during consent and guarding against forged consent submissions and wrong-audience tokens took writing explicit negative tests in `test/index.spec.ts` and failing closed with HTTP 403/401.
+- **What I will learn next on my own:** Configuring enterprise OIDC/SAML single sign-on via `@better-auth/sso` alongside RFC 9728 protected-resource discovery.

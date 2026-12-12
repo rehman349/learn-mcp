@@ -65,4 +65,10 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 ## Client Testing Status
 
 - **Claude (claude.ai / Claude Desktop):** Verified and screenshot committed (`step-01-hello-world/claude.png`) showing `greet` and `get_time` called on `https://learn-mcp-step-01.ikhansahab23.workers.dev/mcp`.
-- **ChatGPT (custom MCP server):** Pending manual screenshot capture (`step-01-hello-world/chatgpt.png`).
+- **ChatGPT (custom MCP server):** `step-01-hello-world/chatgpt.png` has not been captured yet.
+
+## Reflection
+
+- **What I learned:** Creating one stateless `McpServer` at module level behind `createMcpHandler` on Cloudflare Workers keeps concurrent Streamable HTTP calls isolated without holding request state in memory.
+- **What was hard and how I got past it:** Aligning `vitest.config.ts` Miniflare compatibility dates with the local workerd runtime while keeping `wrangler.jsonc` on UTC required separating test runtime config and verifying 20 parallel `greet` calls in `npm test`.
+- **What I will learn next on my own:** Inspecting raw Streamable HTTP headers and MCP protocol version negotiation with the MCP Inspector CLI.

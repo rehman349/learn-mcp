@@ -1,14 +1,17 @@
 # Step 19 Dashboard Evaluation Results
 
 - Generated: 2026-12-04T19:04:32.135Z
-- Mode: `openai`
+- Mode: `openai` (model tool-selection against tool schemas extracted statically from `src/index.ts`; did **not** invoke the deployed MCP Worker over HTTP)
 - Score: **18/20 (90.0%)**
+- Live MCP Connector Eval (`--provider anthropic`): Pending API credit/run against `https://learn-mcp-step-19.ikhansahab23.workers.dev/mcp`
 
 | Client / Runner | Status | Notes |
 | --- | --- | --- |
-| Automated CI (openai) | 18/20 (90.0%) | Verifies 10 intents, multi-widget combos, and all 5 `ui://stockroom/*.html` links |
-| Claude (claude.ai / Desktop) | Ready for manual pass | Run prompts D01 and D04 (or D06) and capture `claude.png` |
-| ChatGPT (Custom MCP Server) | Ready for manual pass | Run prompts D01 and D04 (or D06) and capture `chatgpt.png` |
+| Offline CI (`--offline`) | 20/20 (100.0%) | Deterministic registry, widget URI, and local routing check |
+| OpenAI Tool-Selection Eval (`openai`) | 18/20 (90.0%) | Evaluated `gpt-4o-mini` tool selection against extracted tool schemas from `src/index.ts` (not live deployed MCP calls); missed D12 (`view_draft` vs `get_draft`) and D18 (extra `get_company_settings`) |
+| Claude API MCP Connector (`anthropic`) | Pending | Requires `ANTHROPIC_API_KEY` + `EVAL_MCP_BEARER_TOKEN` against deployed Worker |
+| Claude (`claude.ai` / Desktop) | Verified (`claude.png`) | Captured in `step-19-generative-ui-dashboard/claude.png` |
+| ChatGPT (Custom MCP Server) | Pending | `chatgpt.png` not yet captured |
 
 ## Per-Prompt Breakdown
 

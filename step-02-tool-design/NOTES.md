@@ -64,4 +64,10 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 ## Client Testing Status
 
 - **Claude (claude.ai / Claude Desktop):** Verified and screenshots committed (`step-02-tool-design/claude.png` and `step-02-tool-design/claude-2.png`) showing tool selection across `create_note`, `list_notes`, `get_note`, and `delete_note`.
-- **ChatGPT (custom MCP server):** Pending manual screenshot capture (`step-02-tool-design/chatgpt.png`).
+- **ChatGPT (custom MCP server):** `step-02-tool-design/chatgpt.png` has not been captured yet.
+
+## Reflection
+
+- **What I learned:** Specific Zod input/output schemas, explicit `readOnlyHint`/`destructiveHint` annotations, and matching `structuredContent` payloads let the model pick the right CRUD tool without extra clarifying turns.
+- **What was hard and how I got past it:** Designing missing-note and invalid-input errors so the model recovers instead of retrying blindly took testing exact `isError: true` responses over Workers KV in Vitest and live smoke calls.
+- **What I will learn next on my own:** Designing pagination and projection patterns that keep tool outputs under tight context budgets as datasets grow.

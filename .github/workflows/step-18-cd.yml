@@ -34,6 +34,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Check architecture boundaries
+        run: npm run check:architecture
+
       - name: Run Workers runtime unit, integration, and cross-tenant tests
         run: npm run test:workers
 

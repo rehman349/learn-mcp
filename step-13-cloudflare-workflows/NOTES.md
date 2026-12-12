@@ -71,4 +71,13 @@ Done when `start_sales_report` launches a tenant-scoped `GenerateSalesReportWork
 | Security & Tenant Isolation | 9.8 / 10 | Every Workflow run carries the validated Step 07 tenant envelope (`orgId`, `userId`, `requestId`), resolves live DB tier via `lookupTenantRouting` inside steps, enforces Forced RLS + `USING`/`WITH CHECK` + `NOBYPASSRLS` + revoked `TRUNCATE` on `public.sales_reports` across both Neon databases, enforces `.strict()` Zod schemas (zero `org_id`/`user_id` args) and `UserState` write rate limits, restricts `approve_report` to `owner`/`admin`, and re-checks both approver admin role and starter membership live in Better Auth D1 immediately before publishing (proven by mid-run demotion and removal tests). Zero secrets in tracked files. |
 | Clarity | 9.6 / 10 | Modular decomposition in `src/reports-workflow.ts` (exported step helpers + `executeSalesReportWorkflow` + `GenerateSalesReportWorkflow` entrypoint + 3 tool services), clean MCP tool registrations in `src/index.ts`, isolated test suite `tests/workflows/sales-report.spec.ts`, zero inline comments, zero emojis, and complete plain-English documentation in `NOTES.md`. |
 
-Pending human verification (Step 5 of the Panaversity AI Method): live interactive tests in Claude (`claude.ai` / Claude Desktop) and ChatGPT custom MCP server, capturing `claude.png` and `chatgpt.png`, reviewing the diff in GitHub Desktop, committing, and tagging `step-13-done`.
+## Client Verification & Infrastructure Notes
+
+- **Client status:** Verified in Claude (`claude.png` committed); `chatgpt.png` has not been captured yet.
+- **Shared D1 and Neon connection:** Due to the Cloudflare Free plan's 10-D1 limit and 10-Hyperdrive limit, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets.
+
+## Reflection
+
+- **What I learned:** Modelling multi-page sales reports and manager sign-off as durable Cloudflare Workflow steps (`step.do`, `step.sleep`, `step.waitForEvent`) survives restarts and long human approval delays without holding an HTTP connection open.
+- **What was hard and how I got past it:** Ensuring a manager demoted after approving—or a starter removed before publication—cannot publish a report required re-verifying live D1 roles inside the final publish step and covering both races in `tests/workflows/sales-report.spec.ts`.
+- **What I will learn next on my own:** Versioning long-lived Cloudflare Workflows safely when step signatures evolve while existing instances are still waiting for events.

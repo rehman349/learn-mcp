@@ -152,8 +152,9 @@ async function main(): Promise<void> {
   const registeredWidgets = extractRegisteredWidgets(serverSrc);
   const toolWidgetMap = extractToolWidgetMap(serverSrc);
 
+  const ranLiveMcp = !offline && provider === "anthropic";
   let outcomes: EvalOutcome[];
-  if (!offline && provider === "anthropic") {
+  if (ranLiveMcp) {
     const serverUrl = process.env.EVAL_MCP_SERVER_URL?.trim();
     const bearerToken = process.env.EVAL_MCP_BEARER_TOKEN?.trim();
     if (!serverUrl || !bearerToken) {
@@ -207,13 +208,19 @@ async function main(): Promise<void> {
 
   const passedCount = outcomes.filter((o) => o.passed).length;
   const totalCount = outcomes.length;
-  const modeLabel = offline ? "CI contract & routing verification (--offline)" : `Live (${provider})`;
+  const modeLabel = ranLiveMcp
+    ? `Live MCP (${provider})`
+    : "Offline / Static Contract Check";
+  const liveStatusLine = ranLiveMcp
+    ? `- Live MCP Eval Status: Executed live against deployed MCP server via ${provider}`
+    : "- Live MCP Eval Status: Pending live Claude API MCP-connector run (requires ANTHROPIC_API_KEY, EVAL_MCP_SERVER_URL, and EVAL_MCP_BEARER_TOKEN)";
 
   const lines = [
     "# Stockroom Inventory — 25-Prompt Evaluation Results",
     "",
     `- Mode: ${modeLabel}`,
     `- Score: ${passedCount}/${totalCount} (${Math.round((passedCount / totalCount) * 100)}%)`,
+    liveStatusLine,
     `- Registered MCP tools verified: ${registeredTools.size}`,
     `- Registered MCP App widgets verified: ${registeredWidgets.size}`,
     `- Last run: ${new Date().toISOString()}`,

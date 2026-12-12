@@ -63,7 +63,12 @@ Done when `generate_sales_report` exposes the Step 13 Cloudflare Workflow throug
 | **Security & Tenant Isolation** | **9.8 / 10** | Every business query runs inside `forTenant` with `set_config('app.tenant_id', $1, true)` and Forced RLS (`stockroom_app`, `NOBYPASSRLS`, `TRUNCATE` revoked on both roles). Cross-tenant `tasks/get`, `tasks/result`, `tasks/update`, and `tasks/cancel` return identical not-found errors with zero data leaked. `tasks/update` enforces starter identity and live D1 membership before sending events, and `verify-confirmation-and-authority` re-checks D1 live inside the Workflow, cancelling instead of continuing when the user is removed in `input_required`. Round-1 refinement protected terminal `published`/`refused`/`failed` rows from being overwritten by `tasks/cancel`. Zero secrets in tracked files. |
 | **Clarity** | **9.6 / 10** | Clean modular separation across `src/reports-workflow.ts`, `src/tasks.ts`, `widgets/src/TaskStatus.tsx`, and `db/migrations/0013_sales_report_tasks.sql`; strict TypeScript with zero `any` hacks, zero inline comments, zero emojis, and zero modifications to bootcamp-owned files. |
 
-### Open Items for Human Verification
+### Client Verification Status
 
-- Capture `claude.png` and `chatgpt.png` screenshots during end-of-bootcamp testing.
-- Review diff in GitHub Desktop, commit, tag `step-14-done`, and push manually.
+- Verified in Claude (`claude.png` committed); `chatgpt.png` has not been captured yet.
+
+## Reflection
+
+- **What I learned:** Wrapping `GenerateSalesReportWorkflow` behind the MCP Tasks protocol (`tasks/get`, `tasks/result`, `tasks/update`, `tasks/cancel`) lets clients poll progress, pause in `input_required` for multi-year confirmations, and cancel running jobs cleanly.
+- **What was hard and how I got past it:** Stopping `tasks/cancel` from overwriting terminal `published`/`refused`/`failed` states and preventing cross-tenant status leaks required strict state-transition guards and identical not-found responses tested in `tests/tasks/mcp-tasks.spec.ts`.
+- **What I will learn next on my own:** Adapting MCP Task progress polling and `input_required` flows as Claude and ChatGPT roll out native task UI components.

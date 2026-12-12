@@ -75,4 +75,12 @@ When no requests reach a `UserState` instance for a short idle period, Cloudflar
 | Security & Tenant Isolation | 9.8 / 10 | `getUserStateStub` derives DO names strictly from verified `(orgId, userId)` via `tenantObjectName`; all tools enforce `.strict()` Zod schemas rejecting `org_id`/`user_id`; cross-tenant DO isolation proven both directly and over `/mcp` with the same user across two companies (`tests/durable-objects/user-state.spec.ts`); zero secrets in tracked files; Forced RLS and `NOBYPASSRLS` verified on both Neon databases. |
 | Clarity | 9.6 / 10 | Self-contained `UserState` class with typed RPC return unions (`AddToDraftResult`, `WriteRateLimitResult`), clean separation between DO storage (`src/user-state.ts`), catalog SQL (`src/sales.ts`), and MCP tool handlers (`src/index.ts`), zero inline comments, zero emojis, and complete plain-English documentation in `NOTES.md`. |
 
-Pending human verification (Step 5 of the Panaversity AI Method): live interactive tests in Claude (`claude.ai` / Claude Desktop) and ChatGPT custom MCP server, capturing `claude.png` and `chatgpt.png`, reviewing the diff in GitHub Desktop, committing, and tagging `step-11-done`.
+## Client Verification Status
+
+- Verified in Claude (`claude.png` and `claude-2.png` committed); `chatgpt.png` has not been captured yet.
+
+## Reflection
+
+- **What I learned:** Scoping a SQLite-backed `UserState` Durable Object to `org:<orgId>:user:<userId>` gives each user strongly consistent multi-turn draft state and atomic 20/min write rate limits without hitting Postgres on every draft edit.
+- **What was hard and how I got past it:** Guaranteeing drafts survive validation or DB failures while auto-expiring after 24 hours required committing the Neon order before calling `clearDraft()` and testing alarm lifecycles plus same-user cross-company isolation in `tests/durable-objects/user-state.spec.ts`.
+- **What I will learn next on my own:** Monitoring Durable Object hibernation patterns and designing idempotent RPC retries between Workers and stateful objects.

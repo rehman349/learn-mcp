@@ -39,6 +39,17 @@ https://learn-mcp-step-15.ikhansahab23.workers.dev/mcp
 - `sales.threshold_reached` returns a `suggestedAction` pointing the model to start the `generate_sales_report` MCP Task (`SalesReportWorkflow`) for that year and/or call `get_sales_summary` (`groupBy: "month"`) to render the `SalesChart` widget.
 - `order.created` returns a `suggestedAction` pointing the model to call `list_orders` to open the `OrdersTable` widget or `get_order` with the new `orderId`.
 
+## Infrastructure Notes
+
+- **Shared D1 and Neon connection:** Due to the Cloudflare Free plan's 10-D1 limit and 10-Hyperdrive limit, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets.
+- **Client status:** Verified in Claude (`claude.png` committed); `chatgpt.png` has not been captured yet.
+
 ## Project Defence Video
 
 - Defence video: TBD (paste 5-minute walkthrough link here before tagging `step-15-done`).
+
+## Reflection
+
+- **What I learned:** Pairing a dedicated `domain-events-step-15` Queue with `events/subscribe`, `events/poll`, and a `list_recent_events` fallback lets clients react to PII-free `order.created` and `sales.threshold_reached` events even before every host supports push events.
+- **What was hard and how I got past it:** Preventing SSRF on user-supplied webhook URLs and firing `sales.threshold_reached` strictly once per company month required blocking private IP ranges at registration time and verifying deduplication and tenant isolation in `tests/events/mcp-events.spec.ts`.
+- **What I will learn next on my own:** Implementing signed webhook delivery with exponential backoff and per-subscription circuit breakers for external client listeners.

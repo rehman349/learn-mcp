@@ -152,3 +152,9 @@ npm run deploy
 - In Neon Postgres, the default owner role (`neondb_owner`) can bypass even `FORCE ROW LEVEL SECURITY`, so production MCP Workers must connect through a dedicated `NOSUPERUSER NOBYPASSRLS` role while the owner role stays strictly limited to CLI migrations and seeding.
 - Putting `org_id` at the front of every primary key, unique constraint, foreign key, and index pairs cleanly with transaction-local `set_config('app.tenant_id', $1, true)` so database-level isolation holds even if a query omits a `WHERE` clause.
 
+## Reflection
+
+- **What I learned:** Splitting unnormalized sales data across numbered 1NF-to-3NF migrations with composite `(org_id, id)` keys prevents update anomalies while making Postgres Forced RLS enforceable on every table.
+- **What was hard and how I got past it:** Discovering that `neondb_owner` bypasses `FORCE ROW LEVEL SECURITY` forced me to create the dedicated `NOBYPASSRLS` `stockroom_app` role and prove cross-tenant isolation against raw queries in `test/rls.integration.spec.ts`.
+- **What I will learn next on my own:** Reading Postgres `EXPLAIN (ANALYZE, BUFFERS)` plans for multi-tenant composite indexes under larger order tables.
+

@@ -1,10 +1,11 @@
 # Stockroom Inventory — 25-Prompt Evaluation Results
 
-- Mode: Live (openai)
+- Mode: Offline / Static Contract Check
 - Score: 25/25 (100%)
+- Live MCP Eval Status: Pending live Claude API MCP-connector run (requires ANTHROPIC_API_KEY, EVAL_MCP_SERVER_URL, and EVAL_MCP_BEARER_TOKEN)
 - Registered MCP tools verified: 15
 - Registered MCP App widgets verified: 4
-- Last run: 2026-12-04T19:06:41.372Z
+- Last run: 2026-12-12T18:39:01.957Z
 
 | ID | Category | Role | Expected Tools | Expected Widgets | Status | Details |
 | --- | --- | --- | --- | --- | --- | --- |

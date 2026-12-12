@@ -92,5 +92,11 @@ npx @modelcontextprotocol/inspector --cli https://learn-mcp-step-03.ikhansahab23
 ## Client Testing Status
 
 - **Claude (claude.ai / Claude Desktop):** Verified and screenshots committed (`step-03-resources-and-prompts/claude.png`, `claude-2.png`, and `claude-3.png`) showing a `note://{id}` resource attached and `summarize_notes` executed.
-- **ChatGPT (custom MCP server):** Pending manual screenshot capture (`step-03-resources-and-prompts/chatgpt.png`). ChatGPT custom MCP connectors focus on tools and currently do not expose MCP resource pickers or prompt menus in the UI; verify with the MCP Inspector when ChatGPT does not surface resources or prompts directly.
+- **ChatGPT (custom MCP server):** `step-03-resources-and-prompts/chatgpt.png` has not been captured yet; ChatGPT custom MCP connectors focus on tools and do not expose resource pickers or prompt menus in the UI.
 - **MCP Inspector:** Verified via live JSON-RPC calls against `https://learn-mcp-step-03.ikhansahab23.workers.dev/mcp` and documented CLI commands above.
+
+## Reflection
+
+- **What I learned:** Tools, `note://{id}` resource templates, and parameterized prompts serve distinct control planes—tools act on behalf of the model, while resources and prompts give the user direct selection over attached context and workflows.
+- **What was hard and how I got past it:** Returning a clean JSON-RPC `-32602` error with `data.uri` on missing resource reads while keeping dynamic `resources/list` synced with Workers KV creates and deletes required dedicated Vitest coverage and live Inspector verification.
+- **What I will learn next on my own:** Using resource subscriptions and argument completions across different MCP clients as resource UI support matures.
