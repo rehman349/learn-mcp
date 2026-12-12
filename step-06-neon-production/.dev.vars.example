@@ -1,0 +1,6 @@
+BETTER_AUTH_SECRET=replace-with-32-plus-byte-random-secret
+BETTER_AUTH_URL=http://localhost:8787
+DATABASE_URL=postgresql://stockroom_app:replace-with-app-role-password@ep-dev-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_ADMIN_URL=postgresql://neondb_owner:replace-with-owner-password@ep-dev-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_PROD_URL=postgresql://stockroom_app:replace-with-app-role-password@ep-prod-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_PROD_ADMIN_URL=postgresql://neondb_owner:replace-with-owner-password@ep-prod-example.region.aws.neon.tech/neondb?sslmode=require

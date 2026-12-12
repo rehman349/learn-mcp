@@ -1,0 +1,42 @@
+{
+  "name": "learn-mcp-step-06",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc",
+    "test": "vitest run",
+    "test:matrix": "vitest run --config vitest.matrix.config.ts",
+    "db:migrate:local": "wrangler d1 migrations apply learn-mcp-step-06-auth --local",
+    "db:migrate:remote": "wrangler d1 migrations apply learn-mcp-step-06-auth --remote",
+    "db:neon:migrate": "node scripts/migrate-neon.ts",
+    "db:neon:migrate:prod": "node scripts/migrate-neon.ts --prod",
+    "db:neon:setup-role": "node scripts/setup-app-role.ts",
+    "db:neon:setup-role:prod": "node scripts/setup-app-role.ts --prod",
+    "db:neon:seed": "node scripts/seed-org.ts",
+    "db:neon:seed:prod": "node scripts/seed-org.ts --prod"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.28",
+    "@better-auth/mcp": "1.7.28",
+    "@better-auth/oauth-provider": "1.7.28",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "better-auth": "1.7.28",
+    "pg": "8.16.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.15.6",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12",
+    "wrangler": "4.168.0"
+  },
+  "overrides": {
+    "@better-auth/core": "1.7.28"
+  }
+}
