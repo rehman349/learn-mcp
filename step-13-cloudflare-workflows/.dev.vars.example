@@ -1,0 +1,13 @@
+BETTER_AUTH_SECRET=replace-with-32-plus-byte-random-secret
+BETTER_AUTH_URL=http://localhost:8787
+EMBEDDER_MODE=workers_ai
+EMBED_ADMIN_TOKEN=replace-with-32-plus-byte-random-admin-token
+WORKER_EMBED_URL=https://learn-mcp-step-13.example.workers.dev
+DATABASE_SHARED_URL=postgresql://stockroom_app:replace-with-app-role-password@ep-dev-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_SHARED_ADMIN_URL=postgresql://neondb_owner:replace-with-owner-password@ep-dev-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_ENTERPRISE_URL=postgresql://stockroom_app:replace-with-app-role-password@ep-dev-example.region.aws.neon.tech/stockroom_enterprise?sslmode=require
+DATABASE_ENTERPRISE_ADMIN_URL=postgresql://neondb_owner:replace-with-owner-password@ep-dev-example.region.aws.neon.tech/stockroom_enterprise?sslmode=require
+DATABASE_PROD_SHARED_URL=postgresql://stockroom_app:replace-with-app-role-password@ep-prod-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_PROD_SHARED_ADMIN_URL=postgresql://neondb_owner:replace-with-owner-password@ep-prod-example.region.aws.neon.tech/neondb?sslmode=require
+DATABASE_PROD_ENTERPRISE_URL=postgresql://stockroom_app:replace-with-app-role-password@ep-prod-example.region.aws.neon.tech/stockroom_enterprise?sslmode=require
+DATABASE_PROD_ENTERPRISE_ADMIN_URL=postgresql://neondb_owner:replace-with-owner-password@ep-prod-example.region.aws.neon.tech/stockroom_enterprise?sslmode=require

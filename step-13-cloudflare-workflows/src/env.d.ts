@@ -1,0 +1,45 @@
+import type { ImportBatchMessage } from "./imports";
+import type { SalesReportWorkflowParams } from "./reports-workflow";
+import type { UserState } from "./user-state";
+
+declare global {
+  namespace Cloudflare {
+    interface Env {
+      AUTH_DB: D1Database;
+      TENANT_SETTINGS: KVNamespace;
+      USER_STATE: DurableObjectNamespace<UserState>;
+      ORDER_IMPORTS_QUEUE?: Queue<ImportBatchMessage>;
+      SALES_REPORT_WORKFLOW?: Workflow<SalesReportWorkflowParams>;
+      AI?: Ai;
+      HYPERDRIVE_SHARED?: Hyperdrive;
+      HYPERDRIVE_ENTERPRISE?: Hyperdrive;
+      BETTER_AUTH_SECRET: string;
+      BETTER_AUTH_URL?: string;
+      EMBEDDER_MODE?: string;
+      EMBED_ADMIN_TOKEN?: string;
+      DATABASE_SHARED_URL?: string;
+      DATABASE_ENTERPRISE_URL?: string;
+      WRITE_RATE_LIMIT_PER_MINUTE?: string;
+      DRAFT_TTL_MS?: string;
+    }
+  }
+
+  interface Env {
+    AUTH_DB: D1Database;
+    TENANT_SETTINGS: KVNamespace;
+    USER_STATE: DurableObjectNamespace<UserState>;
+    ORDER_IMPORTS_QUEUE?: Queue<ImportBatchMessage>;
+    SALES_REPORT_WORKFLOW?: Workflow<SalesReportWorkflowParams>;
+    AI?: Ai;
+    HYPERDRIVE_SHARED?: Hyperdrive;
+    HYPERDRIVE_ENTERPRISE?: Hyperdrive;
+    BETTER_AUTH_SECRET: string;
+    BETTER_AUTH_URL?: string;
+    EMBEDDER_MODE?: string;
+    EMBED_ADMIN_TOKEN?: string;
+    DATABASE_SHARED_URL?: string;
+    DATABASE_ENTERPRISE_URL?: string;
+    WRITE_RATE_LIMIT_PER_MINUTE?: string;
+    DRAFT_TTL_MS?: string;
+  }
+}
