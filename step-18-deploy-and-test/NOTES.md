@@ -23,7 +23,7 @@ https://learn-mcp-step-18.ikhansahab23.workers.dev/mcp
   - Unauthenticated `POST /mcp` -> HTTP 401 with `WWW-Authenticate` protected resource metadata.
 - **Staging v1.0.1** (`https://learn-mcp-step-18-staging.ikhansahab23.workers.dev`):
   - Practiced the staging release and rollback command flow (`wrangler rollback --env staging`), then verified live staging serving `releaseVersion: "1.0.1"` on `GET /health` (`HTTP 200 OK`, `environment: "staging"`) alongside unauthenticated `POST /mcp` returning `HTTP 401`.
-- **Client Verification Status:** Production and staging HTTP/OAuth health gates are verified live; `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
+- **Client Verification Status:** Production and staging HTTP/OAuth health gates are verified live; `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro subscription. As a university student, I could not afford the subscription, so I was unable to test it in ChatGPT; the live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Automated Verification Summary
 

@@ -75,7 +75,7 @@ Clients that do not yet advertise `io.modelcontextprotocol/skills` (such as Chat
 - Evaluation suite: `evals/inventory-prompts.json` (25 prompts covering morning KPIs, FEFO expiry alerts, low-stock runway, stock movements, supplier directory, multi-turn DO draft building, PO approval & delivery workflows, HMAC-sealed destructive confirmations, RBAC denials, prompt injection resilience, cross-tenant refusal, and composed briefings).
 - Full per-prompt results: [evals/RESULTS.md](evals/RESULTS.md) — **25/25 PASS (Offline / Static Contract Check)**; live Claude API MCP-connector eval execution is pending API credit/run.
 - **Infrastructure note:** Due to the Cloudflare Free plan's 10-D1 limit and 10-Hyperdrive limit, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets.
-- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
+- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro subscription. As a university student, I could not afford the subscription, so I was unable to test it in ChatGPT; the live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ---
 

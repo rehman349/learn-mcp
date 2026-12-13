@@ -77,7 +77,7 @@ When no requests reach a `UserState` instance for a short idle period, Cloudflar
 
 ## Client Verification Status
 
-- `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
+- `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro subscription. As a university student, I could not afford the subscription, so I was unable to test it in ChatGPT; the live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Reflection
 

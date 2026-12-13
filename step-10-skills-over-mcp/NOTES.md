@@ -23,7 +23,7 @@ Done when: Step 10 exposes the `io.modelcontextprotocol/skills` extension (`mont
 
 - **Current client rollout status:** Support for the Beta `io.modelcontextprotocol/skills` extension (`SEP-2640`) is still rolling out across Claude and ChatGPT. Both clients already connect to `/mcp` via OAuth, run `update_company_playbook`, render the Step 09 React widgets (`SalesChart`, `OrdersTable`, `OrderForm`), and read skill resources where supported.
 - **Direct protocol verification via MCP Inspector / JSON-RPC:** Connect MCP Inspector (`npx @modelcontextprotocol/inspector`) to `https://learn-mcp-step-10.ikhansahab23.workers.dev/mcp` (Streamable HTTP + OAuth), verify `capabilities.extensions["io.modelcontextprotocol/skills"]` in `initialize`, inspect `skills/list`, `skills/get`, and `resources/read` (confirming `cacheScope: "private"` and `sha256:` digests), and verify that requesting another company's `skill://stockroom/tenants/<otherOrgId>/company-playbook/SKILL.md` URI returns an error.
-- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
+- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro subscription. As a university student, I could not afford the subscription, so I was unable to test it in ChatGPT; the live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Tool Description Cleanup and Prompt-Injection Hardening
 

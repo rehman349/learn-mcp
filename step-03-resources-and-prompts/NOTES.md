@@ -92,7 +92,7 @@ npx @modelcontextprotocol/inspector --cli https://learn-mcp-step-03.ikhansahab23
 ## Client Testing Status
 
 - **Claude (claude.ai / Claude Desktop):** Verified and screenshots committed (`step-03-resources-and-prompts/claude.png`, `claude-2.png`, and `claude-3.png`) showing a `note://{id}` resource attached and `summarize_notes` executed.
-- **ChatGPT (custom MCP server):** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
+- **ChatGPT (custom MCP server):** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro subscription. As a university student, I could not afford the subscription, so I was unable to test it in ChatGPT; the live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 - **MCP Inspector:** Verified via live JSON-RPC calls against `https://learn-mcp-step-03.ikhansahab23.workers.dev/mcp` and documented CLI commands above.
 
 ## Reflection

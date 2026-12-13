@@ -38,7 +38,7 @@ https://learn-mcp-step-07.ikhansahab23.workers.dev/mcp
   - Unauthenticated `POST /mcp`: HTTP `401` with `WWW-Authenticate: Bearer resource_metadata="https://learn-mcp-step-07.ikhansahab23.workers.dev/.well-known/oauth-protected-resource/mcp"`.
   - `GET /.well-known/oauth-protected-resource/mcp` and `GET /.well-known/oauth-authorization-server`: HTTP `200`, `client_id_metadata_document_supported: true`.
   - Live authenticated edge smoke test verified both routing paths (`HYPERDRIVE_SHARED` -> 7 tables, `HYPERDRIVE_ENTERPRISE` -> 7 tables) and KV cache promotion (`database` -> `kv_cache`); temporary smoke records cleaned from D1, KV, and `public.tenants`.
-- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
+- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro subscription. As a university student, I could not afford the subscription, so I was unable to test it in ChatGPT; the live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Dr. Gilsdorf Self-Grade
 

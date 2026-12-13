@@ -91,7 +91,7 @@ Executed `npm run test:matrix` (`test/data-matrix.integration.spec.ts`) against 
   - Unauthenticated `POST /mcp` returned HTTP `401` with `WWW-Authenticate: Bearer resource_metadata="https://learn-mcp-step-06.ikhansahab23.workers.dev/.well-known/oauth-protected-resource/mcp"`.
   - `GET /.well-known/oauth-protected-resource/mcp` and `GET /.well-known/oauth-authorization-server` returned HTTP `200` with `client_id_metadata_document_supported: true` and scopes `sales:read`, `sales:write`.
   - End-to-end live authenticated smoke test over `/mcp` (`describe_schema`, `list_orders`, `get_sales_summary`) returned HTTP `200` through Cloudflare Hyperdrive (`14ac242783e44f03b59a2c5541527b61`) confirming Forced RLS enabled and forced on all 5 public business tables and 0 leaked rows for a newly created org (temporary smoke-test user cleaned from remote D1).
-- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
+- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro subscription. As a university student, I could not afford the subscription, so I was unable to test it in ChatGPT; the live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Dr. Gilsdorf Self-Grade
 

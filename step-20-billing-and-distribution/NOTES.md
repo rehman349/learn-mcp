@@ -56,7 +56,7 @@ Prompts used to verify billing end-to-end in Claude (`claude.png` committed):
 
 - **Shared D1 and Neon connection:** Due to the Cloudflare Free plan's 10-D1 limit and 10-Hyperdrive limit, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets.
 - **Module boundaries:** Documented in [ARCHITECTURE.md](./ARCHITECTURE.md) and enforced via `npm run check:architecture` (`bash scripts/check-architecture.sh`).
-- **Client status:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
+- **Client status:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro subscription. As a university student, I could not afford the subscription, so I was unable to test it in ChatGPT; the live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Reflection
 
