@@ -42,7 +42,7 @@ All 5 widgets share `widgets/shared/theme.css`, `widgets/src/shared/theme.ts`, a
 - 20-prompt dashboard evaluation suite: [evals/DASHBOARD_RESULTS.md](./evals/DASHBOARD_RESULTS.md)
   - Offline CI (`npm run evals:dashboard:ci`): **20/20 (100.0%) PASS**
   - OpenAI model tool-selection run (`--provider openai`): **18/20 (90.0%)** — evaluated `gpt-4o-mini` tool selection against tool schemas extracted from `src/index.ts`, not live calls to the deployed MCP Worker. Live Claude API MCP-connector evals (`--provider anthropic`) are pending API credit/run.
-  - Client verification: verified in Claude (`claude.png` committed); `chatgpt.png` is pending.
+  - Client verification: `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Infrastructure Notes
 

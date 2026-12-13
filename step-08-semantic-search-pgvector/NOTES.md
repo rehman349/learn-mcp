@@ -149,7 +149,7 @@ Planning Time: 0.315 ms | Execution Time: 0.332 ms
 ## Milestone 2 Project Defence Video
 
 - **Defence Video Link:** https://drive.google.com/file/d/1MINY2MdJTCqB7qjY28FKpDnE93-6KvH7/view?usp=sharing
-- **Cross-Client Screenshots:** Verified in Claude (`claude.png` and `claude-2.png` committed); `chatgpt.png` has not been captured yet.
+- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Reflection
 

@@ -41,7 +41,7 @@ Because Stockroom is a connector-native MCP app, customers bring their own Claud
 
 ## Claude & ChatGPT Billing Verification Prompts
 
-Prompts used to verify billing end-to-end in Claude (`claude.png` committed) and pending for ChatGPT (`chatgpt.png`):
+Prompts used to verify billing end-to-end in Claude (`claude.png` committed):
 
 1. **Inspect current plan & usage (`PlanUsage` widget)**:
    `Show my company's current plan and monthly usage limits.`
@@ -56,7 +56,7 @@ Prompts used to verify billing end-to-end in Claude (`claude.png` committed) and
 
 - **Shared D1 and Neon connection:** Due to the Cloudflare Free plan's 10-D1 limit and 10-Hyperdrive limit, Steps 13–21 share the `learn-mcp-step-13-auth` D1 database and Steps 12–21 connect to Neon via encrypted Worker secrets.
 - **Module boundaries:** Documented in [ARCHITECTURE.md](./ARCHITECTURE.md) and enforced via `npm run check:architecture` (`bash scripts/check-architecture.sh`).
-- **Client status:** Verified in Claude (`claude.png` committed); `chatgpt.png` has not been captured yet.
+- **Client status:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Reflection
 

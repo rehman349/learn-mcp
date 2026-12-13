@@ -77,7 +77,7 @@ When no requests reach a `UserState` instance for a short idle period, Cloudflar
 
 ## Client Verification Status
 
-- Verified in Claude (`claude.png` and `claude-2.png` committed); `chatgpt.png` has not been captured yet.
+- `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Reflection
 

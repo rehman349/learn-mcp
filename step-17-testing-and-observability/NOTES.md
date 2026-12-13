@@ -29,7 +29,7 @@ https://learn-mcp-step-17.ikhansahab23.workers.dev/mcp
 ## Client Verification & Live Eval Status
 
 - **Claude (`claude.ai` / Desktop):** Verified live against `https://learn-mcp-step-17.ikhansahab23.workers.dev/mcp` with `claude.png` committed and Workers Logs/Traces enabled (`event == "mcp.tool.call"` correlated by `traceId`).
-- **ChatGPT (Custom MCP Server):** `chatgpt.png` has not been captured yet.
+- **ChatGPT (Custom MCP Server):** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 - **Live LLM & Manual Evals (`evals/RESULTS.md`):** Offline CI contract checks (`npm run evals:ci`, 30/30) pass; live API (`--provider anthropic` / `--provider openai`) and full 30-prompt manual client passes remain pending.
 
 

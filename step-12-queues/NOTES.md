@@ -63,7 +63,7 @@ In this step, CSV text travels inline inside the `bulk_import_orders` tool argum
 
 ## Client Verification & Infrastructure Notes
 
-- **Client status:** Verified in Claude (`claude.png` committed); `chatgpt.png` has not been captured yet.
+- **Client status:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 - **Neon connection:** Due to the Cloudflare Free plan's 10-Hyperdrive limit (allocated across Steps 06–11), Steps 12–21 connect to Neon via encrypted Worker secrets rather than Hyperdrive bindings.
 
 ## Reflection

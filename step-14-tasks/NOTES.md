@@ -65,7 +65,7 @@ Done when `generate_sales_report` exposes the Step 13 Cloudflare Workflow throug
 
 ### Client Verification Status
 
-- Verified in Claude (`claude.png` committed); `chatgpt.png` has not been captured yet.
+- `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Reflection
 

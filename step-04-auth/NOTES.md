@@ -62,7 +62,7 @@ npm run deploy
 ## Client Testing Notes
 
 - **Claude (`claude.ai` / Claude Desktop):** Add `https://learn-mcp-step-04.ikhansahab23.workers.dev/mcp` as a custom connector, click Connect, sign up or sign in at `/login`, review company and role at `/consent`, click Approve, then test `create_note`, `list_notes`, `get_note`, `delete_note`, `note://{id}` resources, `summarize_notes`, and `list_company_members`.
-- **ChatGPT (ChatGPT Plugins / Custom MCP Server):** Add the same `/mcp` URL, complete OAuth sign-in and consent, and verify per-user notes and `list_company_members`.
+- **ChatGPT (ChatGPT Plugins / Custom MCP Server):** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Dr. Gilsdorf Review Summary
 

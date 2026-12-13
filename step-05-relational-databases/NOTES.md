@@ -137,6 +137,7 @@ npm run deploy
   - `GET /health` returned HTTP `200` (`{"status":"ok","service":"learn-mcp-step-05"}`).
   - Unauthenticated `POST /mcp` returned HTTP `401` with `WWW-Authenticate: Bearer resource_metadata="https://learn-mcp-step-05.ikhansahab23.workers.dev/.well-known/oauth-protected-resource/mcp"`.
   - `GET /.well-known/oauth-protected-resource/mcp` and `GET /.well-known/oauth-authorization-server` returned HTTP `200` with `client_id_metadata_document_supported: true` and scope `sales:read`.
+- **Cross-Client Screenshots:** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Dr. Gilsdorf Review Summary
 

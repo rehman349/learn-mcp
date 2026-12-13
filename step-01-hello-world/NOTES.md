@@ -65,7 +65,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 ## Client Testing Status
 
 - **Claude (claude.ai / Claude Desktop):** Verified and screenshot committed (`step-01-hello-world/claude.png`) showing `greet` and `get_time` called on `https://learn-mcp-step-01.ikhansahab23.workers.dev/mcp`.
-- **ChatGPT (custom MCP server):** `step-01-hello-world/chatgpt.png` has not been captured yet.
+- **ChatGPT (custom MCP server):** `chatgpt.png` omitted: ChatGPT custom MCP connectors require a paid Plus/Pro plan; live deployment is verified end-to-end on Claude.ai (`claude*.png`).
 
 ## Reflection
 
