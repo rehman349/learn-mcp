@@ -1,5 +1,6 @@
 import { env, exports } from "cloudflare:workers";
 import { afterEach, describe, expect, it } from "vitest";
+import "../../src/index";
 import type { SqlExecutor, TenantTransactionRunner } from "../../src/db";
 import {
   logToolCall,

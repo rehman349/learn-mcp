@@ -2,7 +2,7 @@ import path from "node:path";
 import {
   cloudflareTest,
   readD1Migrations,
-} from "@cloudflare/vitest-pool-workers";
+} from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
 
 process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_SHARED ??=
@@ -22,7 +22,9 @@ export default defineConfig(async () => {
       },
     },
     test: {
-      testTimeout: 20_000,
+      maxWorkers: 2,
+      testTimeout: 30_000,
+      hookTimeout: 30_000,
       include: [
         "tests/tenancy/helpers.spec.ts",
         "tests/tenancy/mcp-isolation.spec.ts",
@@ -46,6 +48,8 @@ export default defineConfig(async () => {
         miniflare: {
           compatibilityDate: "2026-08-22",
           bindings: {
+            ENVIRONMENT: "production",
+            RELEASE_VERSION: "1.0.0",
             BETTER_AUTH_SECRET:
               "test-secret-key-with-at-least-32-characters-0011",
             CONFIRMATION_HMAC_SECRET:

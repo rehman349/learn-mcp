@@ -298,8 +298,15 @@ describe("learn-mcp-step-02 notes MCP server", () => {
     ).toBe(true);
   });
 
-  it("returns 404 for routes other than /mcp", async () => {
-    const response = await exports.default.fetch("http://localhost/health");
+  it("returns 200 on /health and 404 for unknown routes", async () => {
+    const health = await exports.default.fetch("http://localhost/health");
+    expect(health.status).toBe(200);
+    expect(await health.json()).toEqual({
+      status: "ok",
+      service: "learn-mcp-step-02",
+    });
+
+    const response = await exports.default.fetch("http://localhost/unknown");
     expect(response.status).toBe(404);
   });
 });
