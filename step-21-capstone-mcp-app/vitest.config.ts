@@ -1,13 +1,18 @@
+import fs from "node:fs";
 import path from "node:path";
 import {
   cloudflareTest,
   readD1Migrations,
-} from "@cloudflare/vitest-pool-workers";
+} from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig(async () => {
   const migrationsPath = path.join(import.meta.dirname, "migrations");
   const migrations = await readD1Migrations(migrationsPath);
+  const inventorySchemaSql = fs.readFileSync(
+    path.join(import.meta.dirname, "db/migrations/0001_stockroom_inventory.sql"),
+    "utf8",
+  );
 
   return {
     resolve: {
@@ -41,6 +46,7 @@ export default defineConfig(async () => {
             DATABASE_URL:
               "postgresql://placeholder:placeholder@127.0.0.1:5432/neondb",
             TEST_MIGRATIONS: migrations,
+            TEST_INVENTORY_SCHEMA_SQL: inventorySchemaSql,
           },
         },
       }),

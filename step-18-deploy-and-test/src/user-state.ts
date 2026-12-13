@@ -96,6 +96,10 @@ export interface ThresholdAlertSentEntry {
   sentAt: string;
 }
 
+export interface ConsumeConfirmationNonceResult {
+  consumed: boolean;
+}
+
 interface DraftOrderRow extends Record<string, SqlStorageValue> {
   customer_id: string | null;
   notes: string | null;
@@ -137,6 +141,10 @@ interface ThresholdAlertRow extends Record<string, SqlStorageValue> {
   event_id: string;
   total: number;
   sent_at: string;
+}
+
+interface ConsumedConfirmationNonceRow extends Record<string, SqlStorageValue> {
+  nonce: string;
 }
 
 export function getUserStateObjectName(
@@ -305,6 +313,12 @@ export class UserState extends DurableObject<Env> {
           total REAL NOT NULL,
           sent_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS consumed_confirmation_nonces (
+          nonce TEXT PRIMARY KEY,
+          expires_at_ms INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_consumed_confirmation_nonces_exp
+          ON consumed_confirmation_nonces (expires_at_ms);
       `);
     });
   }
@@ -926,6 +940,38 @@ export class UserState extends DurableObject<Env> {
       };
     }
     return out;
+  }
+
+  async consumeConfirmationNonce(
+    nonce: string,
+    expiresAtMs: number,
+  ): Promise<ConsumeConfirmationNonceResult> {
+    const trimmed = nonce.trim();
+    if (!trimmed || !Number.isFinite(expiresAtMs)) {
+      return { consumed: false };
+    }
+    const nowMs = Date.now();
+    return this.ctx.storage.transactionSync<ConsumeConfirmationNonceResult>(() => {
+      this.ctx.storage.sql.exec(
+        "DELETE FROM consumed_confirmation_nonces WHERE expires_at_ms <= ?",
+        nowMs,
+      );
+      const existing = this.ctx.storage.sql
+        .exec<ConsumedConfirmationNonceRow>(
+          "SELECT nonce FROM consumed_confirmation_nonces WHERE nonce = ?",
+          trimmed,
+        )
+        .toArray();
+      if (existing.length > 0) {
+        return { consumed: false };
+      }
+      this.ctx.storage.sql.exec(
+        "INSERT INTO consumed_confirmation_nonces (nonce, expires_at_ms) VALUES (?, ?)",
+        trimmed,
+        Math.trunc(expiresAtMs),
+      );
+      return { consumed: true };
+    });
   }
 
   async alarm(): Promise<void> {

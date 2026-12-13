@@ -133,7 +133,15 @@ const mcpHandler = createMcpHandler(createServer, {
 });
 
 export default {
-  fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(
+    request: Request,
+    env: Env,
+    ctx: ExecutionContext,
+  ): Promise<Response> {
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/health") {
+      return Response.json({ status: "ok", service: "learn-mcp-step-01" });
+    }
     return mcpHandler(request, env, ctx);
   },
 } satisfies ExportedHandler<Env>;

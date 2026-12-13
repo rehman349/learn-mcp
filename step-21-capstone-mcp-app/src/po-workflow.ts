@@ -4,6 +4,7 @@ import {
   type WorkflowStep,
 } from "cloudflare:workers";
 import { resolveTenantRunner } from "./db";
+import { getPurchaseOrder } from "./inventory";
 import { withTraceSpan } from "./observability";
 import { isManagerRole, lookupActiveMembership, type TenantContext } from "./tenant";
 
@@ -134,7 +135,7 @@ export async function executePoApprovalWorkflow(
             await tx.query(
               `UPDATE public.purchase_orders
                SET status = 'sent', approved_by_user_id = $3
-               WHERE org_id = $1 AND po_id = $2`,
+               WHERE org_id = $1 AND po_id = $2 AND status = 'pending_approval'`,
               [params.orgId, params.poId, approver.approverUserId],
             );
           },
@@ -201,9 +202,21 @@ export async function executePoApprovalWorkflow(
           .toISOString()
           .slice(0, 10);
 
+        let deliveryRefusal: string | null = null;
         await runForTenant(
           tenantCtx,
           async (tx) => {
+            const currentPo = await getPurchaseOrder(tx, tenantCtx, params.poId);
+            if (currentPo.status === "delivered") {
+              return;
+            }
+            if (
+              currentPo.status === "cancelled" ||
+              currentPo.status === "refused"
+            ) {
+              deliveryRefusal = `Refused: PO ${params.poId} is "${currentPo.status}" and cannot be received.`;
+              return;
+            }
             const itemsRes = await tx.query<{
               sku: string;
               quantity: number;
@@ -252,6 +265,9 @@ export async function executePoApprovalWorkflow(
           "read_write",
         );
 
+        if (deliveryRefusal) {
+          return { ok: false as const, reason: deliveryRefusal };
+        }
         return { ok: true as const };
       },
     );

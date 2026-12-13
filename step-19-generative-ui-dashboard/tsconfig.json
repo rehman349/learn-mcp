@@ -21,6 +21,7 @@
     "tests/**/*.ts",
     "widgets/**/*.ts",
     "widgets/**/*.tsx",
+    "evals/**/*.ts",
     "vitest.config.ts",
     "vitest.tenancy.config.ts"
   ]

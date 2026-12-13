@@ -1012,6 +1012,94 @@ describe("Step 16: Security Hardening Proving Suite", () => {
     );
   });
 
+  it("rejects replaying a consumed cancel_order HMAC confirmation token within its 5-minute TTL even if the order becomes eligible again", async () => {
+    const db = createSimDb();
+    seedCompany(db, ownerA.orgId, "USD");
+    setTestTenantRunner(createTenantRunner(db));
+    setTestTenantRoutingLookup(async () => ({
+      tier: "shared",
+      databaseBindingName: "HYPERDRIVE_SHARED",
+    }));
+
+    const orderIdA = `ORD-${ownerA.orgId.slice(0, 6).toUpperCase()}-01`;
+
+    const firstCall = await mcpRequest<CallToolPayload>(
+      ownerA.accessToken,
+      "tools/call",
+      {
+        name: "cancel_order",
+        arguments: { orderId: orderIdA, reason: "Replay defense test" },
+      },
+    );
+    expect(firstCall.body.result?.isError).toBeUndefined();
+    const sc = firstCall.body.result!.structuredContent as {
+      requestState: string;
+      confirmationToken: string;
+    };
+
+    const firstConfirm = await mcpRequest<CallToolPayload>(
+      ownerA.accessToken,
+      "tools/call",
+      {
+        name: "cancel_order",
+        arguments: {
+          orderId: orderIdA,
+          reason: "Replay defense test",
+          confirmationToken: sc.confirmationToken,
+          confirmOrderId: orderIdA,
+        },
+      },
+    );
+    expect(firstConfirm.body.result?.isError).toBeUndefined();
+    expect(firstConfirm.body.result?.structuredContent?.status).toBe("cancelled");
+
+    const orderRow = db.orders.find((o) => o.order_id === orderIdA)!;
+    orderRow.status = "pending";
+
+    const replayedConfirm = await mcpRequest<CallToolPayload>(
+      ownerA.accessToken,
+      "tools/call",
+      {
+        name: "cancel_order",
+        arguments: {
+          orderId: orderIdA,
+          reason: "Replay defense test",
+          confirmationToken: sc.confirmationToken,
+          confirmOrderId: orderIdA,
+        },
+      },
+    );
+    expect(replayedConfirm.body.result?.isError).toBe(true);
+    expect(replayedConfirm.body.result?.content[0]?.text).toContain("replay");
+    expect(orderRow.status).toBe("pending");
+
+    const stub = getUserStateStub(env, {
+      orgId: ownerA.orgId,
+      userId: ownerA.userId,
+    });
+    const freshNonce = `nonce_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;
+    const firstConsume = await stub.consumeConfirmationNonce(
+      freshNonce,
+      Date.now() + 60_000,
+    );
+    expect(firstConsume.consumed).toBe(true);
+    const secondConsume = await stub.consumeConfirmationNonce(
+      freshNonce,
+      Date.now() + 60_000,
+    );
+    expect(secondConsume.consumed).toBe(false);
+
+    const expiredNonce = `exp_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;
+    expect(
+      (await stub.consumeConfirmationNonce(expiredNonce, Date.now() - 1000))
+        .consumed,
+    ).toBe(true);
+    expect(
+      (await stub.consumeConfirmationNonce(expiredNonce, Date.now() + 60_000))
+        .consumed,
+    ).toBe(true);
+  });
+
   it("blocks cross-tenant attacks (guessed IDs, injected company names, KV cache isolation) and stale authority on mid-run removal and approver demotion", async () => {
     const db = createSimDb();
     seedCompany(db, ownerA.orgId, "USD");

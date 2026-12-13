@@ -6,7 +6,7 @@ All notable changes to `learn-mcp-step-18` are documented in this file.
 
 ### Changed
 - Staging practice release used to verify Cloudflare Workers versioned deploys and one-step rollback back to `1.0.0`.
-- Reverted `env.staging.vars.RELEASE_VERSION` to `1.0.0` after confirming `/health` reflected `1.0.1` on deploy and `1.0.0` after `wrangler rollback --env staging --yes`.
+- Verified `/health` reflected `1.0.1` on staging deploy, practiced `wrangler rollback --env staging --yes`, and aligned `env.staging.vars.RELEASE_VERSION` in `wrangler.jsonc` with live staging (`1.0.1`).
 
 ## [1.0.0] - 2026-12-03
 

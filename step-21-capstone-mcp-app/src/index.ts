@@ -877,6 +877,25 @@ function createServer(
           };
         }
 
+        const nonceConsumption = await getPoDraftStub(
+          env,
+          ctx,
+        ).consumeConfirmationNonce(
+          verified.payload.nonce,
+          verified.payload.exp * 1000,
+        );
+        if (!nonceConsumption.consumed) {
+          return {
+            isError: true,
+            content: [
+              {
+                type: "text",
+                text: "Forbidden (403): Confirmation token has already been used (replay rejected). Request a new confirmation.",
+              },
+            ],
+          };
+        }
+
         const cancelled = await runForTenant(
           ctx,
           (tx) => cancelPurchaseOrder(tx, ctx, poId),
@@ -975,6 +994,25 @@ function createServer(
           return {
             isError: true,
             content: [{ type: "text", text: verified.message }],
+          };
+        }
+
+        const nonceConsumption = await getPoDraftStub(
+          env,
+          ctx,
+        ).consumeConfirmationNonce(
+          verified.payload.nonce,
+          verified.payload.exp * 1000,
+        );
+        if (!nonceConsumption.consumed) {
+          return {
+            isError: true,
+            content: [
+              {
+                type: "text",
+                text: "Forbidden (403): Confirmation token has already been used (replay rejected). Request a new confirmation.",
+              },
+            ],
           };
         }
 
@@ -1938,12 +1976,24 @@ export default {
         return htmlResponse(renderLoginPage());
       }
 
-      const origin = resolveOrigin(request, workerEnv.BETTER_AUTH_URL);
-      const auth = createAuth(workerEnv, origin);
-
       if (request.method === "GET" && pathname === "/consent") {
+        const signedQuery = buildSignedQueryFromSearch(url.search);
+        if (!signedQuery) {
+          return htmlResponse(
+            renderAuthErrorPage(
+              "Invalid OAuth request",
+              "Missing or malformed signed authorization parameters.",
+            ),
+            400,
+          );
+        }
+        const origin = resolveOrigin(request, workerEnv.BETTER_AUTH_URL);
+        const auth = createAuth(workerEnv, origin);
         return handleConsentPage(request, workerEnv, auth);
       }
+
+      const origin = resolveOrigin(request, workerEnv.BETTER_AUTH_URL);
+      const auth = createAuth(workerEnv, origin);
 
       if (request.method === "POST" && pathname === "/api/company/select") {
         return handleSelectCompany(request, workerEnv, auth);

@@ -401,7 +401,15 @@ const mcpHandler: StatelessMcpHandler = createMcpHandler(
 );
 
 export default {
-  fetch(request: Request, workerEnv: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(
+    request: Request,
+    workerEnv: Env,
+    ctx: ExecutionContext,
+  ): Promise<Response> {
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/health") {
+      return Response.json({ status: "ok", service: "learn-mcp-step-03" });
+    }
     return mcpHandler(request, workerEnv, ctx);
   },
 } satisfies ExportedHandler<Env>;

@@ -699,6 +699,10 @@ export default {
       }
     }
 
+    if (request.method === "GET" && pathname === "/health") {
+      return Response.json({ status: "ok", service: "learn-mcp-step-04" });
+    }
+
     if (request.method === "GET" && pathname === "/login") {
       return htmlResponse(renderLoginPage());
     }

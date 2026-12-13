@@ -6,7 +6,7 @@ https://learn-mcp-step-20.ikhansahab23.workers.dev/mcp
 - Per-company monthly usage is counted atomically in the SQLite-backed `OrgUsage` Durable Object (`idFromName("org:" + orgId)`) and enforced at the start of every non-exempt MCP tool call, while background Queue imports and Workflow reports re-check active subscription status at runtime.
 - Upgrades run outside the chat via Stripe Checkout (URL-mode elicitation + plain external link fallback, admin/owner only), heavy-quota report/import actions ask for HMAC-sealed form-mode confirmation first, and `POST /billing/webhook` verifies Stripe HMAC-SHA256 signatures, deduplicates events, ignores out-of-order events, and resolves company ownership strictly from Neon stored records.
 - `PlanUsage` (`ui://stockroom/plan-usage.html`) displays live plan limits and monthly meters with an external upgrade link (`checkoutInWidget: false`).
-- `npm run build:widgets`, `npm run typecheck`, and `npm run test:workers` (13/13 files, 48/48 tests including all 7 billing attack scenarios in `tests/billing/billing-security.spec.ts`) pass 100%.
+- `npm run build:widgets`, `npm run typecheck`, and `npm run test:workers` (13/13 files, 49/49 tests including all 7 billing attack scenarios in `tests/billing/billing-security.spec.ts`) pass 100%.
 - `learn-mcp-step-20` is deployed live on Cloudflare Workers with encrypted secrets, verified `GET /health` (200), unauthenticated `POST /mcp` (401), and unsigned `POST /billing/webhook` (400).
 
 ## 3-Plan Pricing & Unit Economics (Cloudflare + Neon)

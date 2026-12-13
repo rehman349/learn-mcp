@@ -294,6 +294,14 @@ export async function verifyConfirmationState(
     };
   }
 
+  if (typeof payload.nonce !== "string" || payload.nonce.trim().length === 0) {
+    return {
+      ok: false,
+      statusCode: 400,
+      errorCode: "CONFIRMATION_INVALID",
+      message: "Bad Request (400): Confirmation requestState is missing a nonce.",
+    };
+  }
   const nowSec = Math.floor((expected.nowMs ?? Date.now()) / 1000);
   if (typeof payload.exp !== "number" || payload.exp < nowSec) {
     return {

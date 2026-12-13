@@ -864,6 +864,28 @@ function createServer(
       };
     }
 
+    const nonceConsumption = await getUserStateStub(
+      env,
+      ctx,
+    ).consumeConfirmationNonce(
+      verified.payload.nonce,
+      verified.payload.exp * 1000,
+    );
+    if (!nonceConsumption.consumed) {
+      return {
+        ok: false,
+        response: {
+          isError: true,
+          content: [
+            {
+              type: "text",
+              text: "Forbidden (403): Confirmation token has already been used (replay rejected). Request a new confirmation.",
+            },
+          ],
+        },
+      };
+    }
+
     return { ok: true };
   }
 
@@ -2368,18 +2390,6 @@ function createServer(
           resolveCompanyCurrency(),
         ]);
 
-        if (order.status === "cancelled") {
-          return {
-            isError: true,
-            content: [
-              {
-                type: "text",
-                text: `Bad Request (400): Order ${order.orderId} is already cancelled.`,
-              },
-            ],
-          };
-        }
-
         const canonicalArgs = {
           orderId: order.orderId,
           reason: args.reason ?? "",
@@ -2387,6 +2397,17 @@ function createServer(
 
         const sealedToken = args.requestState ?? args.confirmationToken;
         if (!sealedToken) {
+          if (order.status === "cancelled") {
+            return {
+              isError: true,
+              content: [
+                {
+                  type: "text",
+                  text: `Bad Request (400): Order ${order.orderId} is already cancelled.`,
+                },
+              ],
+            };
+          }
           const requestState = await sealConfirmationState(hmacSecret, {
             orgId: ctx.orgId,
             userId: ctx.userId,
@@ -2449,6 +2470,37 @@ function createServer(
           return {
             isError: true,
             content: [{ type: "text", text: verification.message }],
+          };
+        }
+
+        const nonceConsumption = await getUserStateStub(
+          env,
+          ctx,
+        ).consumeConfirmationNonce(
+          verification.payload.nonce,
+          verification.payload.exp * 1000,
+        );
+        if (!nonceConsumption.consumed) {
+          return {
+            isError: true,
+            content: [
+              {
+                type: "text",
+                text: "Forbidden (403): Confirmation token has already been used (replay rejected). Request a new confirmation.",
+              },
+            ],
+          };
+        }
+
+        if (order.status === "cancelled") {
+          return {
+            isError: true,
+            content: [
+              {
+                type: "text",
+                text: `Bad Request (400): Order ${order.orderId} is already cancelled.`,
+              },
+            ],
           };
         }
 

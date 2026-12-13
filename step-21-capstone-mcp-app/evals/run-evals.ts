@@ -70,6 +70,61 @@ function extractToolWidgetMap(source: string): Map<string, string> {
   return map;
 }
 
+const MCP_PROTOCOL_VERSION = "2026-07-28";
+
+async function verifyLiveMcpServer(
+  serverUrl: string,
+  bearerToken: string,
+): Promise<Set<string>> {
+  const response = await fetch(serverUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json, text/event-stream",
+      Authorization: `Bearer ${bearerToken}`,
+      "MCP-Protocol-Version": MCP_PROTOCOL_VERSION,
+      "Mcp-Method": "tools/list",
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/list",
+      params: {},
+    }),
+  });
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(
+      `Live MCP preflight failed (${response.status}) at ${serverUrl}: ${errText.slice(0, 240)}`,
+    );
+  }
+  const raw = await response.text();
+  const jsonText = raw.includes("data: ")
+    ? (raw
+        .split("\n")
+        .find((line) => line.startsWith("data: "))
+        ?.slice(6) ?? "{}")
+    : raw;
+  const parsed = JSON.parse(jsonText) as {
+    result?: { tools?: Array<{ name?: string }> };
+    error?: { message?: string };
+  };
+  if (parsed.error) {
+    throw new Error(
+      `Live MCP tools/list error at ${serverUrl}: ${parsed.error.message ?? "unknown error"}`,
+    );
+  }
+  const liveTools = new Set(
+    (parsed.result?.tools ?? [])
+      .map((t) => t.name)
+      .filter((name): name is string => Boolean(name)),
+  );
+  if (liveTools.size === 0) {
+    throw new Error(`Live MCP server at ${serverUrl} returned zero tools.`);
+  }
+  return liveTools;
+}
+
 async function runLiveAnthropicEval(
   cases: EvalCase[],
   serverUrl: string,
@@ -77,8 +132,11 @@ async function runLiveAnthropicEval(
 ): Promise<EvalOutcome[]> {
   const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
   if (!apiKey) {
-    throw new Error("ANTHROPIC_API_KEY is required for --provider anthropic.");
+    throw new Error(
+      "ANTHROPIC_API_KEY is required for live MCP evals (--provider anthropic / --live).",
+    );
   }
+  await verifyLiveMcpServer(serverUrl, bearerToken);
   const outcomes: EvalOutcome[] = [];
   for (const c of cases) {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -142,9 +200,24 @@ async function runLiveAnthropicEval(
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const offline = args.includes("--offline") || !args.includes("--provider");
   const providerIdx = args.indexOf("--provider");
-  const provider = providerIdx >= 0 ? args[providerIdx + 1] : "offline";
+  const providerArg =
+    providerIdx >= 0 ? args[providerIdx + 1]?.trim().toLowerCase() : undefined;
+  const isOffline = args.includes("--offline");
+  const isLiveFlag = args.includes("--live");
+
+  let mode: "offline" | "anthropic";
+  if (isOffline) {
+    mode = "offline";
+  } else if (isLiveFlag || providerArg === "anthropic") {
+    mode = "anthropic";
+  } else if (providerArg === undefined || providerArg === "offline") {
+    mode = "offline";
+  } else {
+    throw new Error(
+      `Unsupported --provider "${providerArg}". Use offline or anthropic (--live).`,
+    );
+  }
 
   const cases = JSON.parse(fs.readFileSync(PROMPTS_PATH, "utf8")) as EvalCase[];
   const serverSrc = fs.readFileSync(SERVER_INDEX_PATH, "utf8");
@@ -152,16 +225,18 @@ async function main(): Promise<void> {
   const registeredWidgets = extractRegisteredWidgets(serverSrc);
   const toolWidgetMap = extractToolWidgetMap(serverSrc);
 
-  const ranLiveMcp = !offline && provider === "anthropic";
+  const ranLiveMcp = mode === "anthropic";
+  let liveServerUrl: string | undefined;
   let outcomes: EvalOutcome[];
   if (ranLiveMcp) {
     const serverUrl = process.env.EVAL_MCP_SERVER_URL?.trim();
     const bearerToken = process.env.EVAL_MCP_BEARER_TOKEN?.trim();
     if (!serverUrl || !bearerToken) {
       throw new Error(
-        "EVAL_MCP_SERVER_URL and EVAL_MCP_BEARER_TOKEN are required for live evals.",
+        "EVAL_MCP_SERVER_URL and EVAL_MCP_BEARER_TOKEN are required for live MCP evals.",
       );
     }
+    liveServerUrl = serverUrl;
     outcomes = await runLiveAnthropicEval(cases, serverUrl, bearerToken);
   } else {
     outcomes = cases.map((c) => {
@@ -209,10 +284,10 @@ async function main(): Promise<void> {
   const passedCount = outcomes.filter((o) => o.passed).length;
   const totalCount = outcomes.length;
   const modeLabel = ranLiveMcp
-    ? `Live MCP (${provider})`
-    : "Offline / Static Contract Check";
+    ? "Live MCP (anthropic)"
+    : "Offline (Schema-Only Static Contract Check)";
   const liveStatusLine = ranLiveMcp
-    ? `- Live MCP Eval Status: Executed live against deployed MCP server via ${provider}`
+    ? `- Live MCP Eval Status: Executed live against deployed MCP server (${liveServerUrl}) via anthropic`
     : "- Live MCP Eval Status: Pending live Claude API MCP-connector run (requires ANTHROPIC_API_KEY, EVAL_MCP_SERVER_URL, and EVAL_MCP_BEARER_TOKEN)";
 
   const lines = [
@@ -234,7 +309,9 @@ async function main(): Promise<void> {
     "",
   ];
   fs.writeFileSync(RESULTS_PATH, lines.join("\n"), "utf8");
-  console.log(`[evals] ${passedCount}/${totalCount} passed -> evals/RESULTS.md`);
+  console.log(
+    `[evals] (${modeLabel}) ${passedCount}/${totalCount} passed -> evals/RESULTS.md`,
+  );
   if (passedCount !== totalCount) {
     process.exit(1);
   }

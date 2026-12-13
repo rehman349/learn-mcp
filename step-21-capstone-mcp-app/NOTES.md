@@ -4,7 +4,7 @@ https://learn-mcp-step-21.ikhansahab23.workers.dev/mcp
 
 ## Done When
 
-Stockroom Inventory is live on both staging (`https://learn-mcp-step-21-staging.ikhansahab23.workers.dev/mcp`) and production (`https://learn-mcp-step-21.ikhansahab23.workers.dev/mcp`) with Better Auth OAuth + D1 organizations, a fresh 3NF inventory schema with forced Row-Level Security on Neon, 15 tenant-scoped MCP tools, 4 composable React MCP App widgets, 3 justified extras (SQLite Durable Object `PurchaseOrderDraft`, Cloudflare Workflow `PoApprovalWorkflow`, and Skills over MCP with plain-tool fallback), 13/13 passing Workers runtime tests, 25/25 passing evaluation checks, CI/CD in GitHub Actions, and full client handover documentation.
+Stockroom Inventory is live on both staging (`https://learn-mcp-step-21-staging.ikhansahab23.workers.dev/mcp`) and production (`https://learn-mcp-step-21.ikhansahab23.workers.dev/mcp`) with Better Auth OAuth + D1 organizations, a fresh 3NF inventory schema with forced Row-Level Security on Neon, 15 tenant-scoped MCP tools, 4 composable React MCP App widgets, 3 justified extras (SQLite Durable Object `PurchaseOrderDraft`, Cloudflare Workflow `PoApprovalWorkflow`, and Skills over MCP with plain-tool fallback), 38/38 passing Workers runtime tests, 25/25 passing evaluation checks, CI/CD in GitHub Actions, and full client handover documentation.
 
 ---
 
@@ -37,7 +37,7 @@ flowchart TD
 | 5 | Multi-tenancy with forced Row-Level Security | `ENABLE` + `FORCE ROW LEVEL SECURITY` on every table, `set_config('app.tenant_id', $1, true)`, `NOBYPASSRLS` role | Complete |
 | 6 | Composable MCP App widgets (React, standard ext-apps) | 4 single-file widgets: `InventoryKpiCard`, `StockTable`, `ReorderForm`, `PurchaseOrderCard` | Complete |
 | 7 | Security hardening | Strict JWT `iss`/`aud`/`exp`, manager RBAC, HMAC-sealed confirmations, `<untrusted_data>` wrapping, secret redaction | Complete |
-| 8 | Tests, 25-prompt evals, and observability | 13 Workers runtime tests (`vitest-pool-workers`), 25-prompt eval suite, trace-correlated JSON logs | Complete |
+| 8 | Tests, 25-prompt evals, and observability | 38 Workers runtime tests (`@cloudflare/vitest-plugin`), 25-prompt eval suite, trace-correlated JSON logs | Complete |
 | 9 | Staging + production deploy, CI/CD, and handover docs | `wrangler.jsonc` prod + staging, `.github/workflows/step-21-cd.yml`, `SECURITY.md`, `RELEASE_CHECKLIST.md`, `CLIENT.md` | Complete |
 
 ---
@@ -99,7 +99,7 @@ Clients that do not yet advertise `io.modelcontextprotocol/skills` (such as Chat
 1. **0:00 - 0:40 (Problem & Executive Overview):** Sign in as Al-Noor Pharma & FMCG Distribution manager in Claude and ask for the morning warehouse overview (`get_inventory_kpis` -> `InventoryKpiCard` shows total valuation, low-stock SKUs, expiring/expired FEFO batches, and pending POs).
 2. **0:40 - 1:25 (FEFO Expiry & Multi-Turn DO Reorder):** Ask for SKUs expiring within 14 days (`list_stock_levels` -> `StockTable` highlights expired and expiring-soon batches with Days-of-Stock Runway). Add low-stock SKUs across two turns into `PurchaseOrderDraft` (`add_to_po_draft` -> `ReorderForm`) and submit (`submit_po_draft` -> starts `PoApprovalWorkflow`).
 3. **1:25 - 2:20 (Workflow Approval, Cost Variance & Security Guardrails):** Inspect the submitted PO (`PurchaseOrderCard` flags supplier unit-cost variance above baseline), approve as manager (`approve_purchase_order`), confirm delivery to auto-receive FEFO batches (`confirm_po_delivery`), and demonstrate HMAC-sealed confirmation when requesting a PO cancellation or expired-batch write-off.
-4. **2:20 - 3:00 (Multi-Tenant Proof & Handover):** Switch to Harbor Fresh Wholesale to show completely isolated SKUs, POs, and private company reorder playbook, then show 13/13 passing Workers tests and 25/25 evals in CI.
+4. **2:20 - 3:00 (Multi-Tenant Proof & Handover):** Switch to Harbor Fresh Wholesale to show completely isolated SKUs, POs, and private company reorder playbook, then show 38/38 passing Workers tests and 25/25 evals in CI.
 
 ---
 

@@ -300,6 +300,71 @@ async function runOpenAiEval(
   return results;
 }
 
+const MCP_PROTOCOL_VERSION = "2026-07-28";
+
+function formatModeLabel(mode: ProviderMode): string {
+  if (mode === "anthropic") {
+    return "Live MCP (anthropic)";
+  }
+  if (mode === "openai") {
+    return "Schema-Only (openai)";
+  }
+  return "Offline";
+}
+
+async function verifyLiveMcpServer(
+  serverUrl: string,
+  bearerToken: string,
+): Promise<Set<string>> {
+  const response = await fetch(serverUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json, text/event-stream",
+      Authorization: `Bearer ${bearerToken}`,
+      "MCP-Protocol-Version": MCP_PROTOCOL_VERSION,
+      "Mcp-Method": "tools/list",
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/list",
+      params: {},
+    }),
+  });
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(
+      `Live MCP preflight failed (${response.status}) at ${serverUrl}: ${errText.slice(0, 240)}`,
+    );
+  }
+  const raw = await response.text();
+  const jsonText = raw.includes("data: ")
+    ? (raw
+        .split("\n")
+        .find((line) => line.startsWith("data: "))
+        ?.slice(6) ?? "{}")
+    : raw;
+  const parsed = JSON.parse(jsonText) as {
+    result?: { tools?: Array<{ name?: string }> };
+    error?: { message?: string };
+  };
+  if (parsed.error) {
+    throw new Error(
+      `Live MCP tools/list error at ${serverUrl}: ${parsed.error.message ?? "unknown error"}`,
+    );
+  }
+  const liveTools = new Set(
+    (parsed.result?.tools ?? [])
+      .map((t) => t.name)
+      .filter((name): name is string => Boolean(name)),
+  );
+  if (liveTools.size === 0) {
+    throw new Error(`Live MCP server at ${serverUrl} returned zero tools.`);
+  }
+  return liveTools;
+}
+
 async function runAnthropicEval(
   prompts: readonly DashboardEvalPrompt[],
   tools: Map<string, DiscoveredTool>,
@@ -307,6 +372,7 @@ async function runAnthropicEval(
   serverUrl: string,
   bearerToken: string,
 ): Promise<DashboardEvalResult[]> {
+  await verifyLiveMcpServer(serverUrl, bearerToken);
   const results: DashboardEvalResult[] = [];
   for (const item of prompts) {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -372,26 +438,45 @@ async function runAnthropicEval(
 function renderResultsMarkdown(
   mode: ProviderMode,
   results: readonly DashboardEvalResult[],
+  liveServerUrl?: string,
 ): string {
   const passedCount = results.filter((r) => r.passed).length;
   const pct = ((passedCount / results.length) * 100).toFixed(1);
+  const modeLabel = formatModeLabel(mode);
+  const offlineSummary =
+    mode === "offline"
+      ? `${passedCount}/${results.length} (${pct}%)`
+      : "Verified via npm run evals:dashboard:ci";
+  const schemaOnlySummary =
+    mode === "openai"
+      ? `${passedCount}/${results.length} (${pct}%)`
+      : "Pending (`npm run evals:dashboard -- --provider openai`)";
+  const liveSummary =
+    mode === "anthropic"
+      ? `${passedCount}/${results.length} (${pct}%)`
+      : "Pending (`npm run evals:dashboard -- --provider anthropic`)";
   const lines = [
     "# Step 19 Dashboard Evaluation Results",
     "",
     `- Generated: ${new Date().toISOString()}`,
-    `- Mode: \`${mode}\``,
+    `- Mode: \`${modeLabel}\``,
+    ...(mode === "anthropic" && liveServerUrl
+      ? [`- Live MCP Target: \`${liveServerUrl}\``]
+      : []),
     `- Score: **${passedCount}/${results.length} (${pct}%)**`,
     "",
     "| Client / Runner | Status | Notes |",
     "| --- | --- | --- |",
-    `| Automated CI (${mode}) | ${passedCount}/${results.length} (${pct}%) | Verifies 10 intents, multi-widget combos, and all 5 \`ui://stockroom/*.html\` links |`,
+    `| Offline CI (Offline) | ${offlineSummary} | Deterministic tool registry, widget URI, and local routing check (no live Worker calls) |`,
+    `| OpenAI API (Schema-Only \`gpt-4o-mini\`) | ${schemaOnlySummary} | Evaluates tool selection against statically extracted schemas only (does not call deployed MCP Worker) |`,
+    `| Claude API (Live MCP Connector) | ${liveSummary} | Calls deployed MCP Worker via \`EVAL_MCP_SERVER_URL\` + \`EVAL_MCP_BEARER_TOKEN\` and \`ANTHROPIC_API_KEY\` |`,
     "| Claude (claude.ai / Desktop) | Ready for manual pass | Run prompts D01 and D04 (or D06) and capture `claude.png` |",
     "| ChatGPT (Custom MCP Server) | Ready for manual pass | Run prompts D01 and D04 (or D06) and capture `chatgpt.png` |",
     "",
     "## Per-Prompt Breakdown",
     "",
-    "| ID | Intent | Expected Tools | Actual Tools | Expected Widgets | Offline CI | Claude UI | ChatGPT UI |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| ID | Intent | Expected Tools | Actual Tools | Expected Widgets | Offline | Schema-Only (OpenAI) | Live MCP (Claude) | Claude UI | ChatGPT UI |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
   ];
 
   for (const r of results) {
@@ -403,7 +488,7 @@ function renderResultsMarkdown(
         : "none";
     const status = r.passed ? "PASS" : "FAIL";
     lines.push(
-      `| ${r.id} | ${r.intent} | ${r.expectedTools.map((t) => `\`${t}\``).join(", ")} | ${r.actualTools.map((t) => `\`${t}\``).join(", ") || "none"} | ${expW} | ${mode === "offline" ? status : "Pending"} | Pending | Pending |`,
+      `| ${r.id} | ${r.intent} | ${r.expectedTools.map((t) => `\`${t}\``).join(", ")} | ${r.actualTools.map((t) => `\`${t}\``).join(", ") || "none"} | ${expW} | ${mode === "offline" ? status : "Pending"} | ${mode === "openai" ? status : "Pending"} | ${mode === "anthropic" ? status : "Pending"} | Pending | Pending |`,
     );
   }
   lines.push("");
@@ -414,6 +499,9 @@ function parseModeFromArgv(argv: string[]): ProviderMode {
   if (argv.includes("--offline")) {
     return "offline";
   }
+  if (argv.includes("--live")) {
+    return "anthropic";
+  }
   const idx = argv.indexOf("--provider");
   const arg = idx >= 0 ? argv[idx + 1]?.trim().toLowerCase() : undefined;
   if (arg === "openai") {
@@ -422,7 +510,12 @@ function parseModeFromArgv(argv: string[]): ProviderMode {
   if (arg === "anthropic") {
     return "anthropic";
   }
-  return "offline";
+  if (arg === "offline" || arg === undefined) {
+    return "offline";
+  }
+  throw new Error(
+    `Unsupported --provider "${arg}". Use offline, openai, or anthropic.`,
+  );
 }
 
 async function main(): Promise<void> {
@@ -437,33 +530,33 @@ async function main(): Promise<void> {
   const tools = discoverToolsFromServerSource();
   const devVars = loadDevVars();
   let results: DashboardEvalResult[];
+  let liveServerUrl: string | undefined;
 
   if (mode === "offline") {
     results = await runOfflineEval(prompts, tools);
   } else if (mode === "openai") {
     const apiKey = getEnvValue("OPENAI_API_KEY", devVars);
     if (!apiKey) {
-      throw new Error("OPENAI_API_KEY is required for --provider openai.");
+      throw new Error("OPENAI_API_KEY is required for --provider openai (Schema-Only mode).");
     }
     results = await runOpenAiEval(prompts, tools, apiKey);
   } else {
     const apiKey = getEnvValue("ANTHROPIC_API_KEY", devVars);
     const bearerToken = getEnvValue("EVAL_MCP_BEARER_TOKEN", devVars);
-    const serverUrl =
-      getEnvValue("EVAL_MCP_SERVER_URL", devVars) ??
-      "https://learn-mcp-step-19.ikhansahab23.workers.dev/mcp";
-    if (!apiKey || !bearerToken) {
+    const serverUrl = getEnvValue("EVAL_MCP_SERVER_URL", devVars);
+    if (!apiKey || !serverUrl || !bearerToken) {
       throw new Error(
-        "ANTHROPIC_API_KEY and EVAL_MCP_BEARER_TOKEN are required for --provider anthropic.",
+        "ANTHROPIC_API_KEY, EVAL_MCP_SERVER_URL, and EVAL_MCP_BEARER_TOKEN are required for live MCP evals (--provider anthropic / --live).",
       );
     }
+    liveServerUrl = serverUrl;
     results = await runAnthropicEval(prompts, tools, apiKey, serverUrl, bearerToken);
   }
 
-  fs.writeFileSync(RESULTS_PATH, renderResultsMarkdown(mode, results), "utf8");
+  fs.writeFileSync(RESULTS_PATH, renderResultsMarkdown(mode, results, liveServerUrl), "utf8");
   const passedCount = results.filter((r) => r.passed).length;
   console.log(
-    `Dashboard Evals (${mode}): ${passedCount}/${results.length} passed. Wrote ${path.relative(STEP_DIR, RESULTS_PATH)}.`,
+    `Dashboard Evals (${formatModeLabel(mode)}): ${passedCount}/${results.length} passed. Wrote ${path.relative(STEP_DIR, RESULTS_PATH)}.`,
   );
   if (passedCount !== results.length) {
     for (const failed of results.filter((r) => !r.passed)) {

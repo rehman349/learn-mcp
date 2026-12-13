@@ -28,6 +28,10 @@ export interface RateLimitResult {
   resetAt: string;
 }
 
+export interface ConsumeConfirmationNonceResult {
+  consumed: boolean;
+}
+
 export function getPoDraftStub(
   workerEnv: Pick<Env, "PO_DRAFT">,
   ctx: Pick<TenantContext, "orgId" | "userId">,
@@ -60,6 +64,12 @@ export class PurchaseOrderDraft extends DurableObject<Env> {
           kind TEXT NOT NULL,
           hit_at_ms INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS consumed_confirmation_nonces (
+          nonce TEXT PRIMARY KEY,
+          expires_at_ms INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_consumed_confirmation_nonces_exp
+          ON consumed_confirmation_nonces (expires_at_ms);
       `);
     });
   }
@@ -231,5 +241,37 @@ export class PurchaseOrderDraft extends DurableObject<Env> {
       Number(this.env.WRITE_RATE_LIMIT_PER_MINUTE) || MAX_WRITES_PER_MINUTE,
     );
     return this.consumeRateLimit("write", limit);
+  }
+
+  async consumeConfirmationNonce(
+    nonce: string,
+    expiresAtMs: number,
+  ): Promise<ConsumeConfirmationNonceResult> {
+    const trimmed = nonce.trim();
+    if (!trimmed || !Number.isFinite(expiresAtMs)) {
+      return { consumed: false };
+    }
+    const nowMs = Date.now();
+    return this.ctx.storage.transactionSync<ConsumeConfirmationNonceResult>(() => {
+      this.sql.exec(
+        "DELETE FROM consumed_confirmation_nonces WHERE expires_at_ms <= ?",
+        nowMs,
+      );
+      const existing = this.sql
+        .exec<{ nonce: string }>(
+          "SELECT nonce FROM consumed_confirmation_nonces WHERE nonce = ?",
+          trimmed,
+        )
+        .toArray();
+      if (existing.length > 0) {
+        return { consumed: false };
+      }
+      this.sql.exec(
+        "INSERT INTO consumed_confirmation_nonces (nonce, expires_at_ms) VALUES (?, ?)",
+        trimmed,
+        Math.trunc(expiresAtMs),
+      );
+      return { consumed: true };
+    });
   }
 }
