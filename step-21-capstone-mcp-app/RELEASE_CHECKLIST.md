@@ -6,7 +6,7 @@ Run all commands inside `step-21-capstone-mcp-app/`:
 
 1. `npm run build:widgets` — builds all 4 self-contained React MCP App widgets (`kpi-dashboard`, `stock-table`, `reorder-form`, `po-card`) and verifies zero `dangerouslySetInnerHTML`, zero `window.openai`, and zero external URLs, plus compiles the shared `weekly-reorder-review` skill bundle.
 2. `npm run typecheck` — runs `wrangler types && tsc` with strict TypeScript checking.
-3. `npm run test:workers` — executes all 10 capstone Workers-runtime tests (cross-tenant isolation, RBAC, HMAC confirmations, prompt injection defenses, DO drafts, Workflow live-D1 demotion check, Skills over MCP, widget CSP, and structured logging).
+3. `npm run test:workers` — executes all 13 capstone Workers-runtime tests (cross-tenant isolation, RBAC, HMAC confirmations, prompt injection defenses, DO drafts, Workflow live-D1 demotion check, Skills over MCP, widget CSP, OAuth/JWKS isolation, and structured logging).
 4. `npm run evals:ci` — verifies 25/25 prompt contracts and tool/widget mappings and updates `evals/RESULTS.md`.
 
 ## 2. Staging Deploy and Verification

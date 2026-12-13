@@ -96,7 +96,7 @@
       "name": "learn-mcp-step-18-staging",
       "vars": {
         "ENVIRONMENT": "staging",
-        "RELEASE_VERSION": "1.0.0"
+        "RELEASE_VERSION": "1.0.1"
       },
       "observability": {
         "enabled": true,

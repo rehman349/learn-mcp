@@ -26,12 +26,11 @@ https://learn-mcp-step-17.ikhansahab23.workers.dev/mcp
 - Eval results table: [evals/RESULTS.md](./evals/RESULTS.md)
 - CI workflow: [step-17-ci.yml](../.github/workflows/step-17-ci.yml)
 
-## Manual Follow-Up Pass (Claude, ChatGPT, and Cloudflare Traces)
+## Client Verification & Live Eval Status
 
-1. Connect `https://learn-mcp-step-17.ikhansahab23.workers.dev/mcp` in claude.ai / Claude Desktop and ChatGPT (Custom MCP Server) and complete OAuth sign-in.
-2. Run representative prompts from `evals/prompts.json` (orders table, sales chart, policy citation + abstention, draft order, year-end report task, cancel confirmation) in both clients and update the `Claude UI` and `ChatGPT UI` columns in `evals/RESULTS.md`.
-3. Open Cloudflare Dashboard -> **Workers & Pages -> `learn-mcp-step-17` -> Observability -> Logs & Traces**, filter by `event == "mcp.tool.call"` and a trace's `traceId` to verify end-to-end Worker -> Neon -> Queue -> Workflow spans.
-4. Capture `claude.png` and `chatgpt.png` (showing passing CI, eval results, and a Cloudflare trace of a Claude/ChatGPT tool call), then commit, tag `step-17-done`, and push in GitHub Desktop.
+- **Claude (`claude.ai` / Desktop):** Verified live against `https://learn-mcp-step-17.ikhansahab23.workers.dev/mcp` with `claude.png` committed and Workers Logs/Traces enabled (`event == "mcp.tool.call"` correlated by `traceId`).
+- **ChatGPT (Custom MCP Server):** `chatgpt.png` has not been captured yet.
+- **Live LLM & Manual Evals (`evals/RESULTS.md`):** Offline CI contract checks (`npm run evals:ci`, 30/30) pass; live API (`--provider anthropic` / `--provider openai`) and full 30-prompt manual client passes remain pending.
 
 
 ## Architecture Boundaries & Deliberate Violation Check

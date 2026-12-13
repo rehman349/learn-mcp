@@ -17,12 +17,11 @@ https://learn-mcp-step-16.ikhansahab23.workers.dev/mcp
 - **Untrusted Output, Runtime Authority & Validation:** Explicit `untrustedData: true` + `dataPolicy` markers and `<untrusted_data>` delimiters on DB/draft/order/event text; zero `dangerouslySetInnerHTML`/`innerHTML`/`eval` in widgets; `.strict()` Zod bounds; mid-run D1 membership/role re-checks in background consumers/workflows/tasks/events + `SERVICE_MAINTENANCE_IDENTITY` for non-user maintenance.
 - **Secret Redaction, Rate Limits & Audit Log:** `redactSecrets` applied across errors and logs; per-user sliding-window read (`60/min`) and write (`20/min`) rate limits in `UserState` DO; append-only `public.tool_audit_logs` recording `(user_id, tool_name, outcome, error_code, created_at)` with zero secrets or PII.
 
-## Manual Verification Steps (Claude & ChatGPT)
+## Client Verification Scenarios (Claude & ChatGPT)
 
 1. Connect `https://learn-mcp-step-16.ikhansahab23.workers.dev/mcp` in Claude (claude.ai / Claude Desktop) and ChatGPT (custom MCP server) and sign in via OAuth.
-2. Verify normal reads (`list_orders`, `get_company_settings`) work and capture a screenshot showing a refused request (e.g. missing scope / cross-tenant guessed ID / unauthenticated 401) plus a safe untrusted-note test (`add_to_draft` with an injected instruction followed by `view_draft` showing `<untrusted_data>` and zero writes).
+2. Verify normal reads (`list_orders`, `get_company_settings`), a refused request (missing scope, cross-tenant guessed ID, or unauthenticated 401), and a safe untrusted-note check (`add_to_draft` with an injected instruction followed by `view_draft` showing `<untrusted_data>` and zero writes).
 3. Test `cancel_order` first call (`input_required` form elicitation / `confirmationToken`) and retry with typed `confirmOrderId` + `confirmationToken`.
-4. Commit `claude.png` and `chatgpt.png`, verify `git status`, commit in GitHub Desktop, and tag `step-16-done`.
 
 
 ## Client Verification & Infrastructure Notes

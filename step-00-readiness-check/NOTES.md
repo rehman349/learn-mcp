@@ -33,3 +33,9 @@ Checked on 2026-11-27 in `E:\mcp hackathon\learn-mcp`:
 | 5. SQL basics | Yes | Verified `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, `SUM()`, primary keys, and foreign keys ahead of Step 05 relational design and Step 06 Forced RLS. |
 | 6. Keeping secrets safe | Yes | Verified `.gitignore` excludes `.dev.vars`, local secrets live in `.dev.vars` (committed as `.dev.vars.example` only), production secrets use `wrangler secret put`, and any exposed key must be rotated immediately. |
 | 7. Working with Claude in a Claude project | Yes | Reviewed `AGENTS.md`, `README.md`, `docs/agent-factory-stack.md`, `docs/costs-and-cleanup.md`, and `.claude/skills/README.md` (`build-mcp-server`, `build-mcp-app`, `build-mcpb`); enforced strict no-modification boundary on bootcamp-owned files. |
+
+## Reflection
+
+- **What I learned:** Verifying the local toolchain, Git fork/upstream remotes, `.gitignore` secret boundaries, and the bootcamp's TypeScript + Cloudflare Workers conventions up front prevents avoidable setup errors in later steps.
+- **What was hard and how I got past it:** Reconciling the vendored `build-mcp-server` skill's older `McpAgent` reference with this bootcamp's stateless `createMcpHandler` rule required reading `AGENTS.md` alongside `.claude/skills/` and documenting the exact boundary before writing any code.
+- **What I will learn next on my own:** Building and deploying a minimal stateless remote MCP server on Cloudflare Workers and verifying Streamable HTTP JSON-RPC calls directly.

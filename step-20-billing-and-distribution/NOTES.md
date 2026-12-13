@@ -39,9 +39,9 @@ Because Stockroom is a connector-native MCP app, customers bring their own Claud
 
 - Completed Claude Connectors Directory and ChatGPT Plugin Directory checklists, Privacy Policy draft, Terms of Service draft, Reviewer Test Account plan, screenshot specs, and remaining pre-submission items: [DISTRIBUTION.md](./DISTRIBUTION.md)
 
-## Saved Claude & ChatGPT Test Prompts (Post-Step-21 Verification)
+## Claude & ChatGPT Billing Verification Prompts
 
-Use these prompts in Claude and ChatGPT to verify billing end-to-end and capture `claude.png` and `chatgpt.png`:
+Prompts used to verify billing end-to-end in Claude (`claude.png` committed) and pending for ChatGPT (`chatgpt.png`):
 
 1. **Inspect current plan & usage (`PlanUsage` widget)**:
    `Show my company's current plan and monthly usage limits.`
